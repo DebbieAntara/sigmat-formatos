@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SIGMAT | S9 Presupuesto Institucional</title>
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Iconos -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+</head>
+
+<body data-university-type="publica">
+  <div class="app-layout">
+
+    <!-- =========================================================
+      SIDEBAR
+    ========================================================== -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <span class="logo-shape logo-shape--orange"></span>
+          <span class="logo-shape logo-shape--purple"></span>
+          <span class="logo-shape logo-shape--blue"></span>
+        </div>
+
+        <div class="sidebar__brand-text">
+          <h1>SIGMAT</h1>
+          <p>Sistema Integral de Gestión,<br />Monitoreo y Alerta Temprana</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Navegación principal SIGMAT">
+
+        <!-- FORMATOS -->
+        <section class="menu-group">
+          <button class="menu-group__title" type="button">
+            <span>Formatos</span>
+            <i class="bi bi-chevron-up"></i>
+          </button>
+
+          <ul class="menu-list">
+            <li class="menu-item is-complete">
+              <span class="menu-item__status"><i class="bi bi-check"></i></span>
+              <span>S1. Locales</span>
+            </li>
+
+            <li class="menu-item is-complete">
+              <span class="menu-item__status"><i class="bi bi-check"></i></span>
+              <span>S2. Programas</span>
+            </li>
+
+            <li class="menu-item is-complete">
+              <span class="menu-item__status"><i class="bi bi-check"></i></span>
+              <span>S3. Malla curricular</span>
+            </li>
+
+            <li class="menu-item is-progress">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>S4. Recursos didácticos</span>
+            </li>
+
+            <li class="menu-item is-progress">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>S5. Laboratorios y talleres</span>
+            </li>
+
+            <li class="menu-item is-warning">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>S6. Infraestructura</span>
+            </li>
+
+            <li class="menu-item is-warning">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>S7. Docentes</span>
+            </li>
+
+            <li class="menu-item is-pending">
+              <span class="menu-item__status"><i class="bi bi-lock"></i></span>
+              <span>S8. Ambiente para docentes</span>
+            </li>
+
+            <li class="menu-item is-active">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>S9. Presupuesto institucional</span>
+            </li>
+
+            <li class="menu-item is-related">
+              <span class="menu-item__status"><i class="bi bi-link-45deg"></i></span>
+              <span>S10. Flujo operativo</span>
+            </li>
+
+            <li class="menu-item is-related">
+              <span class="menu-item__status"><i class="bi bi-link-45deg"></i></span>
+              <span>S11. Investigación y tesis</span>
+            </li>
+
+            <li class="menu-item is-related">
+              <span class="menu-item__status"><i class="bi bi-link-45deg"></i></span>
+              <span>S12. Acervo bibliográfico</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- CBC -->
+        <section class="menu-group">
+          <button class="menu-group__title" type="button">
+            <span>Condición Básica de Calidad</span>
+            <i class="bi bi-chevron-up"></i>
+          </button>
+
+          <ul class="menu-list">
+            <li class="menu-item is-complete">
+              <span class="menu-item__status"><i class="bi bi-check"></i></span>
+              <span>I - Oferta Académica</span>
+            </li>
+
+            <li class="menu-item is-complete">
+              <span class="menu-item__status"><i class="bi bi-check"></i></span>
+              <span>II - SI y Soporte tecnológico</span>
+            </li>
+
+            <li class="menu-item is-progress">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>III - Organización y Tutoría</span>
+            </li>
+
+            <li class="menu-item is-progress">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>IV - Infraestructura y Equipamiento</span>
+            </li>
+
+            <li class="menu-item is-warning">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>V - Investigación</span>
+            </li>
+
+            <li class="menu-item is-warning">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>VI - Docentes</span>
+            </li>
+
+            <li class="menu-item is-pending">
+              <span class="menu-item__status"><i class="bi bi-lock"></i></span>
+              <span>VII - Bienestar Universitario</span>
+            </li>
+
+            <li class="menu-item is-active">
+              <span class="menu-item__status"><i class="bi bi-circle"></i></span>
+              <span>VIII - Sostenibilidad financiera</span>
+            </li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+
+    <!-- =========================================================
+      MAIN
+    ========================================================== -->
+    <main class="main-content">
+
+      <!-- =========================================================
+        HEADER SUPERIOR
+      ========================================================== -->
+      <header class="topbar topbar--executive">
+        <div class="topbar__identity-row">
+          <div class="topbar__identity-left">
+            <button class="topbar__menu-button" type="button" aria-label="Abrir menú">
+              <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar__institution topbar__institution--demo">
+              <label class="institution-demo-select" for="institutionDemoSelect">
+                <span class="institution-demo-select__label">Universidad de prueba</span>
+                <select id="institutionDemoSelect" aria-label="Seleccionar universidad de prueba para validación PO">
+                  <option value="unmsm" data-type="publica" selected>UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</option>
+                  <option value="pucp" data-type="privada">PONTIFICIA UNIVERSIDAD CATÓLICA DEL PERÚ</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="user-card user-card--topbar">
+            <div class="user-card__avatar">
+              <i class="bi bi-person"></i>
+            </div>
+
+            <div class="user-card__info">
+              <strong>Débora Antara</strong>
+              <span id="userRoleLabel">Registrador Financiero</span>
+            </div>
+
+            <i class="bi bi-chevron-down"></i>
+          </div>
+        </div>
+
+        <div class="topbar__controls-row" aria-label="Datos operativos del formato">
+          <label class="topbar-field">
+            <span>Periodo IAC</span>
+            <select aria-label="Periodo IAC">
+              <option selected>2027</option>
+              <option>2028</option>
+              <option>2029</option>
+            </select>
+          </label>
+
+          <div class="topbar-field topbar-field--readonly" aria-label="Año reportado 2026">
+            <span>Año reportado</span>
+            <strong>2026</strong>
+          </div>
+
+          <label class="topbar-field">
+            <span>Rol</span>
+            <select id="roleSelect" aria-label="Rol del usuario">
+              <option selected>Registrador Financiero</option>
+              <option>Registrador Universidad</option>
+              <option>Autoridad Universitaria</option>
+            </select>
+          </label>
+
+          <button class="topbar__icon" type="button" aria-label="Notificaciones">
+            <i class="bi bi-bell"></i>
+            <span class="notification-badge">12</span>
+          </button>
+
+          <button class="topbar__icon" type="button" aria-label="Ayuda">
+            <i class="bi bi-question-circle"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+        CABECERA DEL FORMATO
+      ========================================================== -->
+      <section class="page-heading page-heading--clean">
+        <div>
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <span>Inicio</span>
+            <i class="bi bi-chevron-right"></i>
+            <span>Formatos</span>
+            <i class="bi bi-chevron-right"></i>
+            <strong>S9. Presupuesto institucional</strong>
+          </nav>
+
+          <h2>Presupuesto institucional</h2>
+          <p>
+            Registre los montos presupuestados y ejecutados del Formato S9 para el seguimiento del IAC.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+        DATO TÉCNICO OCULTO
+        La clasificación pública/privada viene del usuario autenticado.
+        No se visualiza ni se selecciona en pantalla.
+      ========================================================== -->
+      <input type="hidden" id="universityTypeSelect" value="publica" />
+
+      <!-- =========================================================
+        ACCIONES PRINCIPALES
+      ========================================================== -->
+      <section class="toolbar toolbar--primary-actions" aria-label="Acciones principales del Formato S9">
+        <div class="toolbar__left">
+          <button class="btn btn--ghost" type="button" data-open-modal="modalIndicacionesRegistro">
+            <i class="bi bi-file-text"></i>
+            Ver guía de registro
+          </button>
+
+          <button class="btn btn--ghost" type="button" data-open-modal="modalGlosario">
+            <i class="bi bi-book"></i>
+            Glosario
+          </button>
+
+          <button class="btn btn--secondary" type="button" data-open-modal="modalValidaciones" aria-label="Ver reglas de validación del Formato S9">
+            <i class="bi bi-shield-check"></i>
+            Reglas de validación
+          </button>
+
+          <a
+            class="btn btn--primary"
+            href="assets/templates/Plantilla_Carga_Masiva_SIGMAT_S9.xlsx"
+            download
+            aria-label="Descargar plantilla Excel del Formato S9"
+          >
+            <i class="bi bi-download"></i>
+            Descargar plantilla S9
+          </a>
+        </div>
+
+        <div class="toolbar__right">
+          <button class="btn btn--secondary" type="button" aria-label="Exportar información registrada">
+            <i class="bi bi-file-earmark-excel"></i>
+            Exportar
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+        FORMAS DE REGISTRO
+      ========================================================== -->
+      <section class="registration-options" aria-label="Formas de registro del Formato S9">
+        <article class="registration-option registration-option--massive" role="button" tabindex="0" data-open-modal="modalCarga" aria-label="Abrir Carga Masiva del Formato S9">
+          <div class="registration-option__icon">
+            <i class="bi bi-file-earmark-excel"></i>
+          </div>
+          <div>
+            <strong>Opción A: Carga Masiva</strong>
+            <p>Descargue la plantilla S9, complete el Excel y cargue el archivo para registrar varios datos a la vez.</p>
+          </div>
+        </article>
+
+        <article class="registration-option registration-option--manual" role="button" tabindex="0" data-scroll-target="#detalleS9" aria-label="Registrar manualmente en el Formato S9">
+          <div class="registration-option__icon">
+            <i class="bi bi-pencil-square"></i>
+          </div>
+          <div>
+            <strong>Opción B: Registrar manualmente</strong>
+            <p>Ingrese o corrija la información directamente en la tabla del año seleccionado.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+        CARDS DE RESUMEN
+      ========================================================== -->
+      <section class="summary-grid" aria-label="Indicadores del formato S9">
+        <article class="summary-card">
+          <div class="summary-card__icon">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+
+          <div>
+            <span>Total presupuestado</span>
+            <strong>S/ 40 000 000</strong>
+            <small>2026 · Año reportado</small>
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-card__icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <div>
+            <span>Total ejecutado</span>
+            <strong>S/ 40 000 000</strong>
+            <small>2026 · Año reportado</small>
+          </div>
+        </article>
+
+        <article class="summary-card summary-card--warning">
+          <div class="summary-card__icon">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+
+          <div>
+            <span>Consistencia RSU 2%</span>
+            <strong>Observado</strong>
+            <small>Se identificó una alerta al validar el monto RSU declarado.</small>
+          </div>
+        </article>
+
+        <article class="summary-card summary-card--status">
+          <div class="summary-card__icon">
+            <i class="bi bi-clipboard-check"></i>
+          </div>
+
+          <div>
+            <span>Estado del formato</span>
+            <strong>En revisión</strong>
+            <small>Pendiente de conformidad institucional.</small>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+        TABS DE AÑOS
+      ========================================================== -->
+      <section class="year-tabs" aria-label="Selector de año presupuestal">
+        <button class="year-tab" type="button" data-year="-2" data-real-year="2024">
+          <strong>2024</strong>
+          <span>Histórico -2</span>
+        </button>
+
+        <button class="year-tab" type="button" data-year="-1" data-real-year="2025">
+          <strong>2025</strong>
+          <span>Histórico -1</span>
+        </button>
+
+        <button class="year-tab is-active" type="button" data-year="0" data-real-year="2026">
+          <strong>2026</strong>
+          <span>Año reportado</span>
+        </button>
+
+        <button class="year-tab" type="button" data-year="1" data-real-year="2027">
+          <strong>2027</strong>
+          <span>Proyectado +1</span>
+        </button>
+
+        <button class="year-tab" type="button" data-year="2" data-real-year="2028">
+          <strong>2028</strong>
+          <span>Proyectado +2</span>
+        </button>
+
+        <button class="year-tab" type="button" data-year="3" data-real-year="2029">
+          <strong>2029</strong>
+          <span>Proyectado +3</span>
+        </button>
+
+        <button class="year-tab is-optional" type="button" data-year="4" data-real-year="2030">
+          <strong>2030</strong>
+          <span>Opcional +4</span>
+        </button>
+
+        <button class="year-tab is-optional" type="button" data-year="5" data-real-year="2031">
+          <strong>2031</strong>
+          <span>Opcional +5</span>
+        </button>
+      </section>
+
+      <!-- =========================================================
+        PANEL S9
+      ========================================================== -->
+      <section class="s9-panel" id="detalleS9">
+
+        <header class="s9-panel__header">
+          <div>
+            <h3>Detalle del presupuesto institucional</h3>
+            <p>
+              Complete los montos presupuestados y ejecutados para el año seleccionado. Los subtotales deben calcularse automáticamente.
+            </p>
+          </div>
+
+          <div class="s9-panel__legend">
+            <span><i class="legend-dot legend-dot--ok"></i> Completo</span>
+            <span><i class="legend-dot legend-dot--warning"></i> Alerta</span>
+            <span><i class="legend-dot legend-dot--error"></i> Observado</span>
+          </div>
+        </header>
+
+        <!-- SECCIÓN 1 -->
+        <article class="budget-section is-open" data-section="gestion-administrativa">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">1</span>
+              <strong>Gestión Administrativa</strong>
+              <small>Gastos operativos del personal administrativo, bienes, servicios, marketing, tercerización y otros gastos necesarios para la gestión administrativa.</small>
+            </div>
+
+            <div class="section-status section-status--ok">
+              <span>Completo</span>
+              <i class="bi bi-chevron-up"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>A. Remuneración del personal administrativo</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>B. Gastos en suministros</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>C. Publicidad y marketing</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>D. Gastos en servicios tercerizados</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="other-concept">
+                    <td>
+                      <span class="other-concept__name">E. Otros</span>
+                      <label class="other-description">
+                        <span>Especificar</span>
+                        <input type="text" placeholder="Ej.: gastos administrativos no clasificados previamente" />
+                      </label>
+                    </td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Gestión Administrativa</td>
+                    <td>S/ 40 000 000</td>
+                    <td>S/ 40 000 000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-alert inline-alert--info">
+              <i class="bi bi-info-circle"></i>
+              <span>
+                No se debe incluir personal docente ni personal ya registrado en las secciones 2 al 6.
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 2 -->
+        <article class="budget-section is-open" data-section="investigacion">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">2</span>
+              <strong>Investigación</strong>
+              <small>Gastos operativos vinculados a la gestión, promoción, capacitación, incentivos, publicación y desarrollo de proyectos de investigación.</small>
+            </div>
+
+            <div class="section-status section-status--warning">
+              <span>Trazabilidad S11</span>
+              <i class="bi bi-chevron-up"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="research-note">
+              <i class="bi bi-diagram-3"></i>
+              <span>
+                Los montos de Investigación deben registrarse por fuente <strong>interna</strong> y <strong>externa</strong>.
+                La tabla principal solo muestra el total calculado para evitar doble registro.
+              </span>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="budget-table budget-table--actions">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                    <th>Registro</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr class="subsection-row research-readonly-row">
+                    <td>2.1 Órgano de investigación</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td>
+                      <button class="btn btn--ghost btn--sm" type="button" data-open-modal="modalFuenteInvestigacion" data-research-block="2.1 Órgano de investigación">
+                        Desagregar fuente
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>A. Personal administrativo del órgano de investigación</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>B. Investigadores</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>C. Infraestructura física</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>D. Equipamiento</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>E. Software</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>F. Publicaciones</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>G. Otros</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="subsection-row research-readonly-row">
+                    <td>2.2 Proyectos de Investigación</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td>
+                      <button class="btn btn--ghost btn--sm" type="button" data-open-modal="modalFuenteInvestigacion" data-research-block="2.2 Proyectos de Investigación">
+                        Desagregar fuente
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>A. Personal administrativo de proyectos de investigación</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>B. Investigadores</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>C. Infraestructura física</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>D. Equipamiento</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>E. Software</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>F. Publicaciones</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="research-summary-row">
+                    <td>G. Otros</td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="calculated-amount">S/ 0</span></td>
+                    <td><span class="source-badge source-badge--readonly">Calculado desde fuente</span></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Investigación</td>
+                    <td>S/ 0</td>
+                    <td>S/ 0</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-alert inline-alert--info">
+              <i class="bi bi-info-circle"></i>
+              <span>
+                Para evitar doble registro, los montos de Investigación no se editan en esta tabla. Use “Desagregar fuente”.
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 3 -->
+        <article class="budget-section" data-section="infraestructura">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">3</span>
+              <strong>Infraestructura y Equipamiento</strong>
+              <small>Gastos operativos relacionados con mantenimiento, servicios públicos, seguridad, vigilancia y activos menores de infraestructura y equipamiento.</small>
+            </div>
+
+            <div class="section-status section-status--warning">
+              <span>Alerta de consistencia</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>A. Remuneración del personal de infraestructura y equipamiento</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="subsection-row">
+                    <td>B. Inversiones</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Infraestructura</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Equipamiento</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Mobiliario</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Instalaciones</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="subsection-row">
+                    <td>C. Gasto de mantenimiento</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Infraestructura</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Equipamiento</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Mobiliario</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Instalaciones</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>D. Servicios públicos: agua, luz, internet, entre otros</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>E. Seguridad y vigilancia</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="other-concept">
+                    <td>
+                      <span class="other-concept__name">F. Otros</span>
+                      <label class="other-description">
+                        <span>Especificar</span>
+                        <input type="text" placeholder="Ej.: gasto de infraestructura no clasificado previamente" />
+                      </label>
+                    </td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Infraestructura y Equipamiento</td>
+                    <td>S/ 40 000 000</td>
+                    <td>S/ 40 000 000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-alert inline-alert--warning">
+              <i class="bi bi-exclamation-triangle"></i>
+              <span>
+                Para el cálculo de RSU 2%, la partida B. Inversiones no debe incluirse dentro del presupuesto institucional de gastos.
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 4 -->
+        <article class="budget-section" data-section="gestion-academica">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">4</span>
+              <strong>Gestión Académica</strong>
+              <small>Gastos operativos asociados a remuneraciones y bonificaciones del personal vinculado a las actividades académicas.</small>
+            </div>
+
+            <div class="section-status section-status--ok">
+              <span>Completo</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr class="subsection-row">
+                    <td>A. Remuneración</td>
+                    <td><input type="text" value="S/ 20 000 000" /></td>
+                    <td><input type="text" value="S/ 20 000 000" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Docentes ordinarios</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Docentes contratados</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Personal no docente</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="subsection-row">
+                    <td>B. Bonificaciones</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Docentes ordinarios</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Docentes contratados</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Personal no docente</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Autoridades</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Gestión Académica</td>
+                    <td>S/ 20 000 000</td>
+                    <td>S/ 20 000 000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 5 -->
+        <article class="budget-section" data-section="servicios-complementarios">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">5</span>
+              <strong>Servicios complementarios, programas de bienestar y RSU</strong>
+              <small>Gastos operativos destinados a servicios de bienestar universitario, programas complementarios, personal, suministros y servicios requeridos.</small>
+            </div>
+
+            <div class="section-status section-status--ok">
+              <span>Completo</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>A. Gastos en servicios complementarios tercerizados</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="subsection-row">
+                    <td>B. Gastos en servicios complementarios prestados por la universidad</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Remuneración del personal de servicios complementarios</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="child-row">
+                    <td>Gastos por suministros o bienes requeridos</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>C. Gastos en actividades y programas de RSU</td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Servicios Complementarios, Bienestar y RSU</td>
+                    <td>S/ 20 000 000</td>
+                    <td>S/ 20 000 000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 6 -->
+        <article class="budget-section" data-section="calidad">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">6</span>
+              <strong>Gestión de Calidad</strong>
+              <small>Gastos operativos del área de Gestión de Calidad, incluyendo personal, servicios para políticas de calidad y otros gastos requeridos.</small>
+            </div>
+
+            <div class="section-status section-status--warning">
+              <span>Alerta de revisión</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>A. Remuneración del personal de gestión de calidad</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr>
+                    <td>B. Gastos en bienes y servicios para la implementación de políticas</td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                    <td><input type="text" value="S/ 10 000 000" /></td>
+                  </tr>
+
+                  <tr class="other-concept">
+                    <td>
+                      <span class="other-concept__name">C. Otros</span>
+                      <label class="other-description">
+                        <span>Especificar</span>
+                        <input type="text" placeholder="Ej.: gasto de calidad no clasificado previamente" />
+                      </label>
+                    </td>
+                    <td><input type="text" value="S/ 0" /></td>
+                    <td><input type="text" value="S/ 0" /></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Gestión de Calidad</td>
+                    <td>S/ 20 000 000</td>
+                    <td>S/ 20 000 000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 7 -->
+        <article class="budget-section" data-section="rsu">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">7</span>
+              <strong>Responsabilidad Social Universitaria (RSU)</strong>
+              <small>Gastos asociados a acciones de impacto social, ambiental, ético, comunitario y de responsabilidad social universitaria.</small>
+            </div>
+
+            <div class="section-status section-status--error">
+              <span>Observado</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </button>
+
+          <div class="budget-section__body">
+            <div class="rsu-calculation-card">
+              <div>
+                <span>RSU esperado</span>
+                <strong>S/ 800 000</strong>
+                <small>2% del presupuesto institucional de gastos, sin incluir inversiones.</small>
+              </div>
+
+              <div>
+                <span>RSU declarado</span>
+                <strong>S/ 650 000</strong>
+                <small>Diferencia estimada: S/ 150 000.</small>
+              </div>
+
+              <div class="rsu-calculation-card__status">
+                <i class="bi bi-exclamation-triangle"></i>
+                <strong>Observado</strong>
+                <small>Revisar monto declarado.</small>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="budget-table">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Monto presupuestado</th>
+                    <th>Monto ejecutado</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>A. Actividades de RSU</td>
+                    <td><input type="text" value="S/ 650 000" /></td>
+                    <td><input type="text" value="S/ 650 000" /></td>
+                  </tr>
+
+                  <tr class="total-row">
+                    <td>Subtotal Responsabilidad Social Universitaria</td>
+                    <td>S/ 650 000</td>
+                    <td>S/ 650 000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-alert inline-alert--error">
+              <i class="bi bi-exclamation-octagon"></i>
+              <span>
+                El monto declarado en RSU debe evidenciar el equivalente al 2% del presupuesto institucional de gastos,
+                sin incluir la partida B. Inversiones de Infraestructura y Equipamiento.
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+        FOOTER DE CONFORMIDAD
+      ========================================================== -->
+      <footer class="form-footer">
+        <div class="form-footer__left">
+          <label class="confirm-check">
+            <input type="checkbox" id="checkConformidad" />
+            <span>Estoy de acuerdo con la información declarada</span>
+          </label>
+
+          <p>
+            Confirme la información declarada para continuar con el siguiente formato.
+          </p>
+        </div>
+
+        <div class="form-footer__actions">
+          <button class="btn btn--secondary" type="button">
+            Anterior
+          </button>
+
+          <button class="btn btn--primary" type="button" id="btnSiguiente">
+            Continuar con S10
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+    MODAL REGLAS DE VALIDACIÓN S9
+    Este modal es informativo. Las validaciones reales se ejecutan al cargar,
+    registrar, editar y declarar conformidad.
+  ========================================================== -->
+  <div class="modal" id="modalValidaciones" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalValidacionesTitle">
+      <header class="modal__header">
+        <div>
+          <h3 id="modalValidacionesTitle">Reglas de validación del Formato S9</h3>
+          <p>
+            Consulta los controles automáticos que SIGMAT aplicará sobre el presupuesto institucional antes de permitir la conformidad.
+          </p>
+        </div>
+
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="validation-formula-grid" aria-label="Reglas presupuestales aplicadas por SIGMAT">
+          <article class="formula-card formula-card--blue">
+            <span>Total presupuestado</span>
+            <strong>Suma de subtotales por sección</strong>
+            <small>Gestión administrativa, investigación, infraestructura, gestión académica, servicios complementarios, calidad y RSU.</small>
+          </article>
+
+          <article class="formula-card formula-card--purple">
+            <span>Total ejecutado</span>
+            <strong>Aplica a históricos y año reportado</strong>
+            <small>En años proyectados el monto ejecutado se marca como “No aplica”.</small>
+          </article>
+
+          <article class="formula-card formula-card--orange">
+            <span>RSU esperado</span>
+            <strong>2% del presupuesto institucional de gastos</strong>
+            <small>No considera la partida B. Inversiones de Infraestructura y Equipamiento.</small>
+          </article>
+
+          <article class="formula-card formula-card--green">
+            <span>Investigación</span>
+            <strong>Fuente interna + fuente externa</strong>
+            <small>La tabla principal se calcula desde “Desagregar fuente” para evitar doble registro.</small>
+          </article>
+        </div>
+
+        <div class="normative-table-wrapper">
+          <table class="normative-table">
+            <thead>
+              <tr>
+                <th>Regla</th>
+                <th>Qué revisa SIGMAT</th>
+                <th>Tipo</th>
+                <th>Mensaje esperado</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Plantilla S9 correcta</td>
+                <td>Verifica que el archivo cargado corresponda al Formato S9 y mantenga la estructura esperada para Carga Masiva.</td>
+                <td><span class="pill pill--accept">Automática</span></td>
+                <td>Evita cargar archivos S10, versiones alteradas o plantillas incompletas.</td>
+              </tr>
+
+              <tr>
+                <td>Secuencia de años</td>
+                <td>Valida Histórico -2, Histórico -1, Año reportado y proyecciones. Para universidades públicas, Año +4 y Año +5 se tratan como opcionales.</td>
+                <td><span class="pill pill--accept">Automática</span></td>
+                <td>Evita registrar periodos fuera del IAC.</td>
+              </tr>
+
+              <tr>
+                <td>Montos numéricos</td>
+                <td>Revisa que los importes presupuestados y ejecutados sean valores numéricos válidos.</td>
+                <td><span class="pill pill--accept">Automática</span></td>
+                <td>No debe aceptar texto, símbolos no válidos o celdas obligatorias vacías.</td>
+              </tr>
+
+              <tr>
+                <td>Subtotales por sección</td>
+                <td>Calcula los subtotales de cada bloque presupuestal y los compara con el total mostrado.</td>
+                <td><span class="pill pill--accept">Cálculo</span></td>
+                <td>Permite identificar diferencias de suma antes de declarar conformidad.</td>
+              </tr>
+
+              <tr>
+                <td>Investigación por fuente</td>
+                <td>Confirma que los montos de investigación provengan de fuente interna y externa mediante “Desagregar fuente”.</td>
+                <td><span class="pill pill--review">Trazabilidad</span></td>
+                <td>Evita doble registro entre la tabla principal y el detalle.</td>
+              </tr>
+
+              <tr>
+                <td>RSU 2%</td>
+                <td>Compara el gasto declarado en RSU contra el 2% del presupuesto institucional de gastos, excluyendo inversiones.</td>
+                <td><span class="pill pill--review">Crítica</span></td>
+                <td>Si no cumple, el formato queda observado hasta la revisión correspondiente.</td>
+              </tr>
+
+              <tr>
+                <td>Otros / Especificar</td>
+                <td>Cuando se registre monto en “Otros”, exige una descripción que permita trazabilidad del concepto.</td>
+                <td><span class="pill pill--review">Condicional</span></td>
+                <td>Evita gastos genéricos sin sustento.</td>
+              </tr>
+
+              <tr>
+                <td>No duplicidad</td>
+                <td>Revisa posibles gastos repetidos, especialmente personal o conceptos declarados en más de una sección.</td>
+                <td><span class="pill pill--review">Alerta</span></td>
+                <td>Ayuda a corregir clasificación de gasto antes de continuar.</td>
+              </tr>
+
+              <tr>
+                <td>Continuidad con formatos relacionados</td>
+                <td>Relaciona presupuesto, flujo operativo, investigación y acervo bibliográfico cuando corresponda.</td>
+                <td><span class="pill pill--accept">Trazabilidad</span></td>
+                <td>Reduce inconsistencias entre S9, S10, S11 y S12.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inline-alert inline-alert--info">
+          <i class="bi bi-info-circle"></i>
+          <span>
+            Estas reglas son informativas para el usuario; la validación real se ejecuta automáticamente cuando se carga, registra, edita o confirma información del Formato S9.
+          </span>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-close-modal>
+          Entendido
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+    MODAL CARGA MASIVA
+  ========================================================== -->
+  <div class="modal" id="modalCarga" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalCargaTitle">
+      <header class="modal__header">
+        <div>
+          <h3 id="modalCargaTitle">Carga Masiva del Formato S9</h3>
+          <p>
+            Suba el archivo S9 completado por la universidad para registrar la información presupuestal.
+          </p>
+        </div>
+
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="modal-intro">
+          <div class="modal-intro__icon">
+            <i class="bi bi-file-earmark-excel"></i>
+          </div>
+
+          <div>
+            <strong>¿Qué significa Carga Masiva?</strong>
+            <p>
+              Permite subir una plantilla Excel completada para registrar múltiples datos del Formato S9 en una sola operación.
+            </p>
+          </div>
+        </div>
+
+        <ol class="process-steps process-steps--compact" aria-label="Flujo de Carga Masiva">
+          <li>Descargar plantilla S9</li>
+          <li>Completar Excel</li>
+          <li>Cargar archivo S9</li>
+          <li>Validar archivo</li>
+          <li>Registrar información</li>
+          <li>Revisar alertas</li>
+          <li>Verificar subtotales</li>
+          <li>Declarar conformidad</li>
+        </ol>
+
+        <div class="upload-box">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <strong>Suba aquí el archivo S9 completado</strong>
+          <span>Formatos permitidos: .xlsx, .xls</span>
+
+          <div class="upload-box__actions" aria-label="Acciones de carga masiva S9">
+            <a
+              class="btn btn--secondary"
+              href="assets/templates/Plantilla_Carga_Masiva_SIGMAT_S9.xlsx"
+              download
+              aria-label="Descargar plantilla Excel del Formato S9"
+            >
+              <i class="bi bi-download"></i>
+              Descargar plantilla S9
+            </a>
+
+            <button class="btn btn--primary" type="button">
+              Cargar archivo S9
+            </button>
+          </div>
+        </div>
+
+        <div class="upload-helper">
+          <div>
+            <i class="bi bi-check-circle"></i>
+            <span>El sistema validará si el archivo corresponde al Formato S9.</span>
+          </div>
+
+          <div>
+            <i class="bi bi-calculator"></i>
+            <span>Los subtotales deben calcularse automáticamente en SIGMAT.</span>
+          </div>
+
+          <div>
+            <i class="bi bi-bell"></i>
+            <span>Las inconsistencias se mostrarán como alertas antes de la conformidad.</span>
+          </div>
+        </div>
+
+        <div class="upload-result">
+          <div class="upload-result__item is-ok">
+            <strong>17</strong>
+            <span>registros válidos</span>
+          </div>
+
+          <div class="upload-result__item is-warning">
+            <strong>2</strong>
+            <span>alertas de consistencia</span>
+          </div>
+
+          <div class="upload-result__item is-error">
+            <strong>1</strong>
+            <span>observación crítica</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn btn--secondary" type="button" data-close-modal>
+          Cancelar
+        </button>
+
+        <button class="btn btn--primary" type="button" data-close-modal>
+          Registrar información de la Carga Masiva
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+    MODAL GUÍA DE REGISTRO
+  ========================================================== -->
+  <div class="modal" id="modalIndicacionesRegistro" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalIndicacionesTitle">
+      <header class="modal__header">
+        <div>
+          <h3 id="modalIndicacionesTitle">Guía de registro del Formato S9</h3>
+          <p>
+            Proceso de alto nivel para registrar la información por Carga Masiva o de forma manual.
+          </p>
+        </div>
+
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="registration-guide">
+          <article class="registration-guide__card registration-guide__card--massive">
+            <div class="registration-guide__heading">
+              <i class="bi bi-file-earmark-excel"></i>
+              <div>
+                <strong>Opción A: Carga Masiva</strong>
+                <p>Use esta opción cuando la universidad complete la información en Excel y luego la suba a SIGMAT.</p>
+              </div>
+            </div>
+
+            <ol class="process-steps">
+              <li>Descargar plantilla S9</li>
+              <li>Completar Excel</li>
+              <li>Cargar archivo S9</li>
+              <li>Validar archivo</li>
+              <li>Registrar información</li>
+              <li>Revisar alertas</li>
+              <li>Verificar subtotales</li>
+              <li>Declarar conformidad</li>
+            </ol>
+          </article>
+
+          <article class="registration-guide__card registration-guide__card--manual">
+            <div class="registration-guide__heading">
+              <i class="bi bi-pencil-square"></i>
+              <div>
+                <strong>Opción B: Registrar manualmente</strong>
+                <p>Use esta opción para ingresar o corregir información directamente en la pantalla del formato.</p>
+              </div>
+            </div>
+
+            <ol class="process-steps">
+              <li>Seleccionar año</li>
+              <li>Editar montos</li>
+              <li>Guardar cambios</li>
+              <li>Revisar alertas</li>
+              <li>Verificar subtotales</li>
+              <li>Declarar conformidad</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-close-modal>
+          Entendido
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+    MODAL FUENTE INVESTIGACIÓN
+  ========================================================== -->
+  <div class="modal" id="modalFuenteInvestigacion" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+
+    <div class="modal__content modal__content--wide modal__content--source-breakdown" role="dialog" aria-modal="true" aria-labelledby="modalFuenteInvestigacionTitle">
+      <header class="modal__header">
+        <div>
+          <h3 id="modalFuenteInvestigacionTitle">Desagregar fuente de investigación</h3>
+          <p>
+            Registre el monto presupuestado y ejecutado según fuente interna o externa.
+          </p>
+        </div>
+
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="modal-intro">
+          <div class="modal-intro__icon">
+            <i class="bi bi-diagram-3"></i>
+          </div>
+
+          <div>
+            <strong id="researchBlockName">2.1 Órgano de investigación</strong>
+            <p>
+              La suma de los montos internos y externos debe coincidir con el total mostrado en la sección Investigación.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrapper table-wrapper--source-breakdown">
+          <table class="budget-table source-breakdown-table">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Presupuestado interno</th>
+                <th>Presupuestado externo</th>
+                <th>Ejecutado interno</th>
+                <th>Ejecutado externo</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td data-source-concept="personal-administrativo">A. Personal administrativo del Órgano de investigación</td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr>
+                <td>B. Investigadores</td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr>
+                <td>C. Infraestructura física</td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr>
+                <td>D. Equipamiento</td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr>
+                <td>E. Software</td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr>
+                <td>F. Publicaciones</td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr class="source-other-row">
+                <td class="source-other-concept">
+                  <span class="source-other-concept__name">G. Otros</span>
+                  <label class="source-other-description">
+                    <span>Especificar</span>
+                    <input class="source-other-detail" type="text" placeholder="Ej.: gasto de investigación no clasificado previamente" />
+                  </label>
+                </td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+                <td><input type="text" value="S/ 0" /></td>
+              </tr>
+
+              <tr class="total-row">
+                <td>Total</td>
+                <td>S/ 0</td>
+                <td>S/ 0</td>
+                <td>S/ 0</td>
+                <td>S/ 0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inline-alert inline-alert--info">
+          <i class="bi bi-info-circle"></i>
+          <span>
+            Para años proyectados, el sistema deberá mostrar solo los campos de monto presupuestado interno y externo.
+          </span>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn btn--secondary" type="button" data-close-modal>
+          Cancelar
+        </button>
+
+        <button class="btn btn--primary" type="button" data-close-modal>
+          Guardar desagregación
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+    MODAL GLOSARIO
+  ========================================================== -->
+  <div class="modal" id="modalGlosario" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalGlosarioTitle">
+      <header class="modal__header">
+        <div>
+          <h3 id="modalGlosarioTitle">Glosario del Formato S9</h3>
+          <p>Conceptos financieros explicados de forma simple para facilitar el registro.</p>
+        </div>
+
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <input
+          class="glossary-search"
+          type="search"
+          placeholder="Buscar concepto: IAC, año reportado, carga masiva, RSU, interno, externo..."
+        />
+
+        <div class="glossary-grid">
+          <article class="glossary-card">
+            <strong>IAC</strong>
+            <p>Informe Anual de Cumplimiento. Es el periodo en el que la universidad reporta información requerida para seguimiento y supervisión.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Periodo IAC</strong>
+            <p>Periodo de presentación del informe. Por ejemplo, si el IAC se presenta en 2027, se reporta 2026 como año reportado.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Año reportado</strong>
+            <p>Año base declarado por la universidad. Para el primer IAC presentado en 2027, corresponde a 2026.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Histórico -1 e Histórico -2</strong>
+            <p>Años anteriores al año reportado. Para un IAC 2027: Histórico -1 corresponde a 2025 e Histórico -2 corresponde a 2024.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Proyectado +1</strong>
+            <p>Año posterior al año reportado. Para un IAC 2027, Proyectado +1 corresponde a 2027.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Carga Masiva</strong>
+            <p>Acción que permite subir una plantilla Excel completada para registrar múltiples datos del Formato S9 en una sola operación.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Plantilla S9</strong>
+            <p>Archivo Excel oficial que la universidad descarga, completa y sube a SIGMAT para registrar información presupuestal.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Monto presupuestado</strong>
+            <p>Monto planificado por la universidad para un concepto de gasto durante un periodo determinado.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Monto ejecutado</strong>
+            <p>Monto realmente gastado durante un periodo histórico o año reportado.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Universidad pública</strong>
+            <p>Para el registro proyectado, la obligatoriedad llega hasta Año +3; Año +4 y Año +5 se muestran como opcionales.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Universidad privada</strong>
+            <p>Para el registro proyectado, se considera la proyección desde Año +1 hasta Año +5.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Fuente interna</strong>
+            <p>Recursos propios o internos de la universidad destinados a investigación.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Fuente externa</strong>
+            <p>Recursos provenientes de entidades, convenios u otras fuentes externas destinados a investigación.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>RSU 2%</strong>
+            <p>Validación que compara el gasto declarado en Responsabilidad Social Universitaria contra el 2% del presupuesto institucional de gastos, sin incluir inversiones.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Otros</strong>
+            <p>Concepto usado cuando el gasto no encaja en los conceptos previos. Debe describirse para mantener trazabilidad.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>Validación de consistencia</strong>
+            <p>Revisión automática para identificar datos faltantes, montos no numéricos, duplicidades o alertas presupuestales.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>S10</strong>
+            <p>Formato relacionado con flujo operativo y sostenibilidad financiera.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>S11</strong>
+            <p>Formato relacionado con proyectos de investigación, tesis y productos declarados.</p>
+          </article>
+
+          <article class="glossary-card">
+            <strong>S12</strong>
+            <p>Formato relacionado con acervo bibliográfico físico y virtual.</p>
+          </article>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-close-modal>
+          Entendido
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- JS principal -->
+  <script src="app.js"></script>
+</body>
+</html>

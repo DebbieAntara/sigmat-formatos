@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGMAT | S10 Flujo Operativo Histórico y Proyectado</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+</head>
+<body data-institution-type="asociativa">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo" aria-hidden="true">
+          <span class="logo-shape logo-shape--orange"></span>
+          <span class="logo-shape logo-shape--purple"></span>
+          <span class="logo-shape logo-shape--blue"></span>
+        </div>
+        <div class="sidebar__brand-text">
+          <h1>SIGMAT</h1>
+          <p>Sistema Integral de Gestión,<br />Monitoreo y Alerta Temprana</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Navegación principal SIGMAT">
+        <section class="menu-group">
+          <button class="menu-group__title" type="button">
+            <span>Formatos</span>
+            <i class="bi bi-chevron-up"></i>
+          </button>
+          <ul class="menu-list">
+            <li class="menu-item is-complete"><span class="menu-item__status"><i class="bi bi-check"></i></span><span>S1. Locales</span></li>
+            <li class="menu-item is-complete"><span class="menu-item__status"><i class="bi bi-check"></i></span><span>S2. Programas</span></li>
+            <li class="menu-item is-complete"><span class="menu-item__status"><i class="bi bi-check"></i></span><span>S3. Malla curricular</span></li>
+            <li class="menu-item is-progress"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>S4. Recursos didácticos</span></li>
+            <li class="menu-item is-progress"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>S5. Laboratorios y talleres</span></li>
+            <li class="menu-item is-warning"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>S6. Infraestructura</span></li>
+            <li class="menu-item is-warning"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>S7. Docentes</span></li>
+            <li class="menu-item is-pending"><span class="menu-item__status"><i class="bi bi-lock"></i></span><span>S8. Ambiente para docentes</span></li>
+            <li class="menu-item is-complete"><span class="menu-item__status"><i class="bi bi-check"></i></span><span>S9. Presupuesto institucional</span></li>
+            <li class="menu-item is-active"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>S10. Flujo operativo</span></li>
+            <li class="menu-item is-related"><span class="menu-item__status"><i class="bi bi-link-45deg"></i></span><span>S11. Investigación y tesis</span></li>
+            <li class="menu-item is-related"><span class="menu-item__status"><i class="bi bi-link-45deg"></i></span><span>S12. Acervo bibliográfico</span></li>
+          </ul>
+        </section>
+
+        <section class="menu-group">
+          <button class="menu-group__title" type="button">
+            <span>Condición Básica de Calidad</span>
+            <i class="bi bi-chevron-up"></i>
+          </button>
+          <ul class="menu-list">
+            <li class="menu-item is-complete"><span class="menu-item__status"><i class="bi bi-check"></i></span><span>I - Oferta Académica</span></li>
+            <li class="menu-item is-complete"><span class="menu-item__status"><i class="bi bi-check"></i></span><span>II - SI y Soporte tecnológico</span></li>
+            <li class="menu-item is-progress"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>III - Organización y Tutoría</span></li>
+            <li class="menu-item is-progress"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>IV - Infraestructura y Equipamiento</span></li>
+            <li class="menu-item is-warning"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>V - Investigación</span></li>
+            <li class="menu-item is-warning"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>VI - Docentes</span></li>
+            <li class="menu-item is-pending"><span class="menu-item__status"><i class="bi bi-lock"></i></span><span>VII - Bienestar Universitario</span></li>
+            <li class="menu-item is-active"><span class="menu-item__status"><i class="bi bi-circle"></i></span><span>VIII - Sostenibilidad financiera</span></li>
+          </ul>
+        </section>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar topbar--executive">
+        <div class="topbar__identity-row">
+          <div class="topbar__identity-left">
+            <button class="topbar__menu-button" type="button" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+            <div class="topbar__institution topbar__institution--demo">
+              <label class="institution-demo-select" for="institutionDemoSelect">
+                <span class="institution-demo-select__label">Universidad de prueba</span>
+                <select id="institutionDemoSelect" aria-label="Seleccionar universidad de prueba para validación PO">
+                  <option value="unmsm" data-type="publica">UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS</option>
+                  <option value="pucp" data-type="asociativa" selected>PONTIFICIA UNIVERSIDAD CATÓLICA DEL PERÚ</option>
+                  <option value="utp" data-type="societaria">UNIVERSIDAD TECNOLÓGICA DEL PERÚ</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="user-card user-card--topbar">
+            <div class="user-card__avatar"><i class="bi bi-person"></i></div>
+            <div class="user-card__info">
+              <strong>Débora Antara</strong>
+              <span id="userRoleLabel">Registrador Financiero</span>
+            </div>
+            <i class="bi bi-chevron-down"></i>
+          </div>
+        </div>
+
+        <div class="topbar__controls-row" aria-label="Datos operativos del formato">
+          <label class="topbar-field">
+            <span>Periodo IAC</span>
+            <select aria-label="Periodo IAC">
+              <option selected>2027</option>
+              <option>2028</option>
+              <option>2029</option>
+            </select>
+          </label>
+          <div class="topbar-field topbar-field--readonly" aria-label="Año fiscal cerrado declarado 2026">
+            <span>Año fiscal cerrado</span>
+            <strong>2026</strong>
+          </div>
+          <label class="topbar-field">
+            <span>Rol</span>
+            <select id="roleSelect" aria-label="Rol del usuario">
+              <option selected>Registrador Financiero</option>
+              <option>Registrador Universidad</option>
+              <option>Autoridad Universitaria</option>
+              <option>Revisor SUNEDU</option>
+            </select>
+          </label>
+          <button class="topbar__icon" type="button" aria-label="Notificaciones"><i class="bi bi-bell"></i><span class="notification-badge">8</span></button>
+          <button class="topbar__icon" type="button" aria-label="Ayuda"><i class="bi bi-question-circle"></i></button>
+        </div>
+      </header>
+
+      <section class="page-heading page-heading--clean">
+        <div>
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <span>Inicio</span><i class="bi bi-chevron-right"></i><span>Formatos</span><i class="bi bi-chevron-right"></i><strong>S10. Flujo operativo</strong>
+          </nav>
+          <h2>Flujo operativo histórico y proyectado</h2>
+          <p>
+            Registre los estados financieros y el flujo de efectivo del Formato S10 para validar sostenibilidad financiera, liquidez y consistencia de proyecciones.
+          </p>
+        </div>
+      </section>
+
+      <input type="hidden" id="institutionTypeSelect" value="asociativa" />
+
+      <section class="toolbar toolbar--primary-actions" aria-label="Acciones principales del Formato S10">
+        <div class="toolbar__left">
+          <button class="btn btn--ghost" type="button" data-open-modal="modalIndicacionesRegistro"><i class="bi bi-file-text"></i> Ver guía de registro</button>
+          <button class="btn btn--ghost" type="button" data-open-modal="modalGlosario"><i class="bi bi-book"></i> Glosario</button>
+          <button class="btn btn--secondary" type="button" data-open-modal="modalValidaciones" aria-label="Ver reglas de validación del Formato S10"><i class="bi bi-shield-check"></i> Reglas de validación</button>
+          <a class="btn btn--primary" href="assets/templates/Plantilla_Carga_Masiva_SIGMAT_S10.xlsx" download aria-label="Descargar plantilla Excel del Formato S10"><i class="bi bi-download"></i> Descargar plantilla S10</a>
+        </div>
+        <div class="toolbar__right">
+          <button class="btn btn--secondary toolbar__export-action" type="button"><i class="bi bi-file-earmark-excel"></i> Exportar</button>
+        </div>
+      </section>
+
+      <section class="registration-options" aria-label="Formas de registro del Formato S10">
+        <article class="registration-option registration-option--massive" role="button" tabindex="0" data-open-modal="modalCarga" aria-label="Abrir Carga Masiva del Formato S10">
+          <div class="registration-option__icon"><i class="bi bi-file-earmark-excel"></i></div>
+          <div>
+            <strong>Opción A: Carga Masiva</strong>
+            <p>Descargue la plantilla S10, complete el Excel y cargue estados financieros y flujos en una sola operación.</p>
+          </div>
+        </article>
+        <article class="registration-option registration-option--manual" role="button" tabindex="0" data-scroll-target="#detalleS10" aria-label="Registrar manualmente en el Formato S10">
+          <div class="registration-option__icon"><i class="bi bi-pencil-square"></i></div>
+          <div>
+            <strong>Opción B: Registrar manualmente</strong>
+            <p>Seleccione el año y registre los importes por concepto. SIGMAT calculará saldos, subtotales y alertas.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="summary-grid summary-grid--s10" aria-label="Indicadores del formato S10">
+        <article class="summary-card">
+          <div class="summary-card__icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <div><span>Resultado operativo</span><strong id="summaryResultadoOperativo">S/ 0</strong><small id="summaryResultadoOperativoNote">2026 · Año fiscal cerrado</small></div>
+        </article>
+        <article class="summary-card summary-card--cashflow">
+          <div class="summary-card__icon"><i class="bi bi-cash-coin"></i></div>
+          <div><span>Flujo operativo neto</span><strong id="summaryFlujoOperativo">S/ 0</strong><small id="summaryFlujoOperativoNote">Método directo</small></div>
+        </article>
+        <article class="summary-card summary-card--warning" id="summaryCuadreCard">
+          <div class="summary-card__icon"><i class="bi bi-bar-chart-line"></i></div>
+          <div><span>Cuadre financiero</span><strong id="summaryCuadre">Pendiente</strong><small id="summaryCuadreNote">Activo debe ser igual a pasivo más patrimonio.</small></div>
+        </article>
+        <article class="summary-card summary-card--status">
+          <div class="summary-card__icon"><i class="bi bi-clipboard-check"></i></div>
+          <div><span>Estado del formato</span><strong id="summaryEstado">En edición</strong><small id="summaryEstadoNote">Pendiente de conformidad institucional.</small></div>
+        </article>
+      </section>
+
+      <section class="year-tabs" aria-label="Selector de año del Formato S10">
+        <button class="year-tab" type="button" data-year="-2" data-real-year="2024"><strong>2024</strong><span>Histórico -2</span></button>
+        <button class="year-tab" type="button" data-year="-1" data-real-year="2025"><strong>2025</strong><span>Histórico -1</span></button>
+        <button class="year-tab is-active" type="button" data-year="0" data-real-year="2026"><strong>2026</strong><span>Año fiscal cerrado</span></button>
+        <button class="year-tab" type="button" data-year="1" data-real-year="2027"><strong>2027</strong><span>Proyectado +1</span></button>
+        <button class="year-tab" type="button" data-year="2" data-real-year="2028"><strong>2028</strong><span>Proyectado +2</span></button>
+        <button class="year-tab" type="button" data-year="3" data-real-year="2029"><strong>2029</strong><span>Proyectado +3</span></button>
+        <button class="year-tab" type="button" data-year="4" data-real-year="2030" data-public-optional="true"><strong>2030</strong><span>Proyectado +4</span></button>
+        <button class="year-tab" type="button" data-year="5" data-real-year="2031" data-public-optional="true"><strong>2031</strong><span>Proyectado +5</span></button>
+      </section>
+
+      <section class="s9-panel s10-panel" id="detalleS10">
+        <header class="s9-panel__header">
+          <div>
+            <h3>Detalle financiero del Formato S10</h3>
+            <p id="s10PanelDescription">Complete los importes del año seleccionado. Los subtotales y saldos deben calcularse automáticamente.</p>
+          </div>
+          <div class="s9-panel__legend">
+            <span><i class="legend-dot legend-dot--ok"></i> Cuadrado</span>
+            <span><i class="legend-dot legend-dot--warning"></i> Revisión</span>
+            <span><i class="legend-dot legend-dot--error"></i> Observado</span>
+          </div>
+        </header>
+
+        <article class="budget-section is-open" data-section="estado-resultados">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">1</span>
+              <strong>Estado de Resultados</strong>
+              <small>Ingresos, gastos, resultado operativo y resultado del ejercicio para el año seleccionado.</small>
+            </div>
+            <div class="section-status section-status--warning" data-status-for="estado-resultados"><span>En revisión</span><i class="bi bi-chevron-up"></i></div>
+          </button>
+          <div class="budget-section__body">
+            <div class="table-wrapper">
+              <table class="budget-table financial-table" data-table="estado-resultados">
+                <thead><tr><th>Concepto</th><th class="amount-header">Monto declarado</th><th>Tipo / validación</th></tr></thead>
+                <tbody>
+                  <tr><td>Ventas netas</td><td><input type="text" value="S/ 58 000 000" data-key="ventas_netas" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Otros ingresos de gestión</td><td><input type="text" value="S/ 3 500 000" data-key="otros_ingresos_gestion" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Gastos de personal, directores y gerentes</td><td><input type="text" value="S/ 28 000 000" data-key="gastos_personal" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Gastos de servicios prestados por terceros</td><td><input type="text" value="S/ 11 500 000" data-key="gastos_servicios" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Otros gastos de gestión</td><td><input type="text" value="S/ 4 200 000" data-key="otros_gastos_gestion" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Valuación y deterioro de activos y provisiones</td><td><input type="text" value="S/ 1 300 000" data-key="deterioro_provisiones" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr class="total-row"><td>Resultado Operativo</td><td><span class="calculated-amount" data-calc="resultado_operativo">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+                  <tr><td>Otros ingresos no operativos</td><td><input type="text" value="S/ 900 000" data-key="otros_ingresos_no_operativos" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Otros gastos no operativos</td><td><input type="text" value="S/ 300 000" data-key="otros_gastos_no_operativos" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Ingresos financieros</td><td><input type="text" value="S/ 600 000" data-key="ingresos_financieros" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Gastos financieros</td><td><input type="text" value="S/ 1 100 000" data-key="gastos_financieros" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr data-applies="societaria"><td>Participación a trabajadores <small>(universidades societarias)</small></td><td><input type="text" value="S/ 0" data-key="participacion_trabajadores" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr data-applies="societaria"><td>Impuesto a la Renta <small>(universidades societarias)</small></td><td><input type="text" value="S/ 0" data-key="impuesto_renta" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr class="total-row total-row--strong"><td>Resultado del ejercicio</td><td><span class="calculated-amount" data-calc="resultado_ejercicio">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="inline-alert inline-alert--info"><i class="bi bi-info-circle"></i><span>Los gastos se ingresan como valores positivos; SIGMAT los descuenta automáticamente para calcular resultados.</span></div>
+          </div>
+        </article>
+
+        <article class="budget-section is-open" data-section="situacion-financiera">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">2</span>
+              <strong>Estado de Situación Financiera</strong>
+              <small>Activo, pasivo, patrimonio y control de cuadre contable por año.</small>
+            </div>
+            <div class="section-status section-status--error" data-status-for="situacion-financiera"><span>Observado</span><i class="bi bi-chevron-up"></i></div>
+          </button>
+          <div class="budget-section__body">
+            <div class="financial-control-card" id="balanceControlCard">
+              <div><span>Activo total</span><strong data-calc="activo_total_card">S/ 0</strong><small>Activo corriente + Activo no corriente</small></div>
+              <div><span>Pasivo total + Patrimonio</span><strong data-calc="pasivo_patrimonio_card">S/ 0</strong><small>Control principal de cuadre</small></div>
+              <div class="financial-control-card__status"><i class="bi bi-exclamation-triangle"></i><strong id="balanceStatusTitle">Pendiente</strong><small id="balanceStatusText">Registre importes para validar.</small></div>
+            </div>
+            <div class="table-wrapper">
+              <table class="budget-table financial-table budget-table--actions" data-table="situacion-financiera">
+                <thead><tr><th>Concepto</th><th class="amount-header">Monto declarado</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr class="subsection-row"><td>Subtotal Activo corriente</td><td><span class="calculated-amount" data-calc="activo_corriente">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Efectivo y equivalentes de efectivo</td><td><input type="text" value="S/ 8 500 000" data-key="ac_efectivo" /></td><td>Editable</td></tr>
+                  <tr><td>Inversiones financieras</td><td><input type="text" value="S/ 3 000 000" data-key="ac_inversiones" /></td><td>Editable</td></tr>
+                  <tr><td>Cuentas por cobrar comerciales - terceros</td><td><input type="text" value="S/ 7 200 000" data-key="ac_cxc_comerciales" /></td><td>Editable</td></tr>
+                  <tr><td>Estimación de cuentas de cobranza dudosa</td><td><input type="text" value="S/ 650 000" data-key="ac_estimacion_dudosa" /></td><td><span class="source-badge source-badge--expense">Resta</span></td></tr>
+                  <tr><td>Cuentas por cobrar diversas</td><td><input type="text" value="S/ 1 800 000" data-key="ac_cxc_diversas" /></td><td>Editable</td></tr>
+                  <tr><td>Cuentas por cobrar al personal, accionistas, directores y gerentes</td><td><input type="text" value="S/ 420 000" data-key="ac_cxc_personal" /></td><td>Editable</td></tr>
+                  <tr><td>Activos no corrientes mantenidos para la venta</td><td><input type="text" value="S/ 0" data-key="ac_activos_venta" /></td><td>Editable</td></tr>
+                  <tr><td>Otras cuentas del activo corriente</td><td><input type="text" value="S/ 930 000" data-key="ac_otras" /></td><td>Editable</td></tr>
+
+                  <tr class="subsection-row"><td>Subtotal Activo no corriente</td><td><span class="calculated-amount" data-calc="activo_no_corriente">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Inmuebles, maquinaria y equipo</td><td><input type="text" value="S/ 64 000 000" data-key="anc_inmuebles" /></td><td>Editable</td></tr>
+                  <tr><td>Intangibles</td><td><input type="text" value="S/ 2 700 000" data-key="anc_intangibles" /></td><td>Editable</td></tr>
+                  <tr><td>Depreciación y amortización</td><td><input type="text" value="S/ 9 500 000" data-key="anc_depreciacion" /></td><td><span class="source-badge source-badge--expense">Resta</span></td></tr>
+                  <tr><td>Activos por derecho de uso</td><td><input type="text" value="S/ 4 800 000" data-key="anc_derecho_uso" /></td><td>Editable</td></tr>
+                  <tr><td>Otros activos</td><td><input type="text" value="S/ 1 300 000" data-key="anc_otros" /></td><td>Editable</td></tr>
+                  <tr class="total-row total-row--strong"><td>Activo total (Activo corriente + Activo no corriente)</td><td><span class="calculated-amount" data-calc="activo_total">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+
+                  <tr class="subsection-row"><td>Subtotal Pasivo corriente</td><td><span class="calculated-amount" data-calc="pasivo_corriente">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Tributos y aportes al sistema de pensiones y salud por pagar</td><td><input type="text" value="S/ 1 200 000" data-key="pc_tributos" /></td><td>Editable</td></tr>
+                  <tr><td>Remuneraciones y participaciones por pagar</td><td><input type="text" value="S/ 2 000 000" data-key="pc_remuneraciones" /></td><td>Editable</td></tr>
+                  <tr><td>Cuentas por pagar comerciales - terceros</td><td><input type="text" value="S/ 6 800 000" data-key="pc_cxp_comerciales" /></td><td>Editable</td></tr>
+                  <tr><td>Cuentas por pagar a relacionadas</td><td><input type="text" value="S/ 650 000" data-key="pc_cxp_relacionadas" /></td><td>Editable</td></tr>
+                  <tr><td>Cuentas por pagar a accionistas, directores y gerentes</td><td><input type="text" value="S/ 0" data-key="pc_cxp_accionistas" /></td><td>Editable</td></tr>
+                  <tr><td>Obligaciones financieras</td><td><input type="text" value="S/ 5 600 000" data-key="pc_obligaciones" /></td><td>Editable</td></tr>
+                  <tr><td>Pasivos por arrendamientos</td><td><input type="text" value="S/ 700 000" data-key="pc_arrendamientos" /></td><td>Editable</td></tr>
+                  <tr><td>Provisiones</td><td><input type="text" value="S/ 900 000" data-key="pc_provisiones" /></td><td>Editable</td></tr>
+                  <tr><td>Anticipos de clientes</td><td><input type="text" value="S/ 1 100 000" data-key="pc_anticipos" /></td><td>Editable</td></tr>
+                  <tr><td>Otros pasivos</td><td><input type="text" value="S/ 500 000" data-key="pc_otros" /></td><td>Editable</td></tr>
+
+                  <tr class="subsection-row"><td>Subtotal Pasivo no corriente</td><td><span class="calculated-amount" data-calc="pasivo_no_corriente">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Cuentas por pagar a relacionadas</td><td><input type="text" value="S/ 1 000 000" data-key="pnc_cxp_relacionadas" /></td><td>Editable</td></tr>
+                  <tr><td>Cuentas por pagar a accionistas, directores y gerentes</td><td><input type="text" value="S/ 0" data-key="pnc_cxp_accionistas" /></td><td>Editable</td></tr>
+                  <tr><td>Obligaciones financieras</td><td><input type="text" value="S/ 22 500 000" data-key="pnc_obligaciones" /></td><td>Editable</td></tr>
+                  <tr><td>Pasivos por arrendamientos</td><td><input type="text" value="S/ 3 700 000" data-key="pnc_arrendamientos" /></td><td>Editable</td></tr>
+                  <tr><td>Provisiones</td><td><input type="text" value="S/ 2 100 000" data-key="pnc_provisiones" /></td><td>Editable</td></tr>
+                  <tr><td>Otros pasivos</td><td><input type="text" value="S/ 1 800 000" data-key="pnc_otros" /></td><td>Editable</td></tr>
+                  <tr class="total-row total-row--strong"><td>Pasivo total (Pasivo corriente + Pasivo no corriente)</td><td><span class="calculated-amount" data-calc="pasivo_total">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+
+                  <tr class="subsection-row"><td>Subtotal Patrimonio</td><td><span class="calculated-amount" data-calc="patrimonio_total">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr data-applies="societaria"><td>Capital <small>(universidades societarias)</small></td><td><input type="text" value="S/ 0" data-key="pat_capital" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr data-applies="societaria"><td>Capital adicional <small>(universidades societarias)</small></td><td><input type="text" value="S/ 0" data-key="pat_capital_adicional" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr data-applies="asociativa"><td>Fondo institucional <small>(universidades asociativas / públicas)</small></td><td><input type="text" value="S/ 19 500 000" data-key="pat_fondo_institucional" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr><td>Excedente de revaluación</td><td><input type="text" value="S/ 12 000 000" data-key="pat_excedente_revaluacion" /></td><td>Editable</td></tr>
+                  <tr data-applies="societaria"><td>Reserva legal <small>(universidades societarias)</small></td><td><input type="text" value="S/ 0" data-key="pat_reserva_legal" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr><td>Resultados acumulados</td><td><input type="text" value="S/ 6 550 000" data-key="pat_resultados_acumulados" /></td><td>Editable</td></tr>
+                  <tr class="total-row"><td>Diferencia de cuadre (Activo total - Pasivo total - Patrimonio)</td><td><span class="calculated-amount" data-calc="diferencia_cuadre">S/ 0</span></td><td><span id="balanceDifferenceBadge" class="source-badge source-badge--conditional">Validación</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="inline-alert inline-alert--warning"><i class="bi bi-exclamation-triangle"></i><span>El Estado de Situación Financiera debe cumplir: Activo total = Pasivo total + Patrimonio. Si no cuadra, SIGMAT mantiene el formato en observación.</span></div>
+          </div>
+        </article>
+
+        <article class="budget-section is-open" data-section="flujo-efectivo">
+          <button class="budget-section__title" type="button">
+            <div>
+              <span class="section-number">3</span>
+              <strong>Estado de Flujo de Efectivo</strong>
+              <small>Flujo operativo, inversiones, financiamiento, saldo inicial y saldo final por método directo.</small>
+            </div>
+            <div class="section-status section-status--warning" data-status-for="flujo-efectivo"><span>En revisión</span><i class="bi bi-chevron-up"></i></div>
+          </button>
+          <div class="budget-section__body">
+            <div class="cashflow-path" aria-label="Lectura del flujo de efectivo">
+              <article><span>1</span><strong>Operativo</strong><small>Cobros y pagos de la operación académica.</small></article>
+              <article><span>2</span><strong>Inversión</strong><small>Compra, venta y otros movimientos de activos.</small></article>
+              <article><span>3</span><strong>Financiamiento</strong><small>Aportes, préstamos, deuda, intereses y dividendos.</small></article>
+              <article><span>4</span><strong>Saldo final</strong><small>Saldo inicial más flujos netos.</small></article>
+            </div>
+            <div class="table-wrapper">
+              <table class="budget-table financial-table" data-table="flujo-efectivo">
+                <thead><tr><th>Concepto</th><th class="amount-header">Monto declarado</th><th>Tipo / validación</th></tr></thead>
+                <tbody>
+                  <tr class="subsection-row"><td>Subtotal Flujo operativo</td><td><span class="calculated-amount" data-calc="flujo_operativo_header">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Cobranza de ingresos académicos</td><td><input type="text" value="S/ 55 000 000" data-key="fo_cobranza" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Otros ingresos</td><td><input type="text" value="S/ 3 800 000" data-key="fo_otros_ingresos" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Pagos a proveedores</td><td><input type="text" value="S/ 14 000 000" data-key="fo_pagos_proveedores" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Pagos a empleados</td><td><input type="text" value="S/ 29 000 000" data-key="fo_pagos_empleados" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Otros pagos</td><td><input type="text" value="S/ 4 500 000" data-key="fo_otros_pagos" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr class="total-row"><td>Flujo operativo neto</td><td><span class="calculated-amount" data-calc="flujo_operativo">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+
+                  <tr class="subsection-row"><td>Subtotal Flujo de inversiones</td><td><span class="calculated-amount" data-calc="flujo_inversiones_header">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Compra de activos</td><td><input type="text" value="S/ 8 700 000" data-key="fi_compra_activos" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Venta de activos</td><td><input type="text" value="S/ 1 100 000" data-key="fi_venta_activos" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Otros ingresos de inversión</td><td><input type="text" value="S/ 250 000" data-key="fi_otros_ingresos" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Otros egresos de inversión</td><td><input type="text" value="S/ 300 000" data-key="fi_otros_egresos" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr class="total-row"><td>Flujo neto de inversiones</td><td><span class="calculated-amount" data-calc="flujo_inversiones">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+
+                  <tr class="subsection-row"><td>Subtotal Flujo de financiamiento</td><td><span class="calculated-amount" data-calc="flujo_financiamiento_header">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Subtotal</span></td></tr>
+                  <tr><td>Aportes</td><td><input type="text" value="S/ 1 500 000" data-key="ff_aportes" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Préstamos obtenidos</td><td><input type="text" value="S/ 6 000 000" data-key="ff_prestamos" /></td><td><span class="source-badge source-badge--income">Ingreso</span></td></tr>
+                  <tr><td>Amortización de deuda</td><td><input type="text" value="S/ 3 500 000" data-key="ff_amortizacion" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr><td>Intereses</td><td><input type="text" value="S/ 1 100 000" data-key="ff_intereses" /></td><td><span class="source-badge source-badge--expense">Egreso</span></td></tr>
+                  <tr data-applies="societaria"><td>Dividendos pagados <small>(solo universidades societarias)</small></td><td><input type="text" value="S/ 0" data-key="ff_dividendos" /></td><td><span class="source-badge source-badge--conditional">Condicional</span></td></tr>
+                  <tr class="total-row"><td>Flujo neto de financiamiento</td><td><span class="calculated-amount" data-calc="flujo_financiamiento">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+
+                  <tr><td>Saldo inicial</td><td><input type="text" value="S/ 6 200 000" data-key="saldo_inicial" /></td><td>Editable</td></tr>
+                  <tr class="total-row total-row--strong"><td>Saldo final de efectivo</td><td><span class="calculated-amount" data-calc="saldo_final">S/ 0</span></td><td><span class="source-badge source-badge--readonly">Calculado</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="inline-alert inline-alert--info"><i class="bi bi-info-circle"></i><span>Para años proyectados, el flujo debe sustentarse en premisas. La pantalla mantiene el mismo orden del Excel para que el registro sea natural y verificable.</span></div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="form-footer">
+        <div class="form-footer__left">
+          <label class="confirm-check"><input type="checkbox" id="checkConformidad" /><span>Estoy de acuerdo con la información declarada en el Formato S10</span></label>
+          <p>Confirme la información cuando las validaciones críticas estén resueltas para continuar con el Formato S11.</p>
+        </div>
+        <div class="form-footer__actions">
+          <button class="btn btn--secondary" type="button">Anterior</button>
+          <button class="btn btn--primary" type="button" id="btnSiguiente">Continuar con S11 <i class="bi bi-chevron-right"></i></button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal" id="modalCarga" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalCargaTitle">
+      <header class="modal__header">
+        <div><h3 id="modalCargaTitle">Carga Masiva del Formato S10</h3><p>Suba el archivo S10 completado por la universidad para registrar estados financieros y flujo de efectivo.</p></div>
+        <button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal"><i class="bi bi-x-lg"></i></button>
+      </header>
+      <div class="modal__body">
+        <div class="modal-intro"><div class="modal-intro__icon"><i class="bi bi-file-earmark-excel"></i></div><div><strong>¿Qué se carga?</strong><p>El Excel debe contener Estado de Resultados, Estado de Situación Financiera y Estado de Flujo de Efectivo para Año -2, Año -1, Año 0 y proyecciones Año +1 a Año +5.</p></div></div>
+        <ol class="process-steps process-steps--compact" aria-label="Flujo de Carga Masiva S10"><li>Descargar plantilla S10</li><li>Completar Excel</li><li>Cargar archivo S10</li><li>Validar estructura</li><li>Validar montos</li><li>Revisar cuadre</li><li>Registrar información</li><li>Declarar conformidad</li></ol>
+        <div class="upload-box"><i class="bi bi-cloud-arrow-up"></i><strong>Suba aquí el archivo S10 completado</strong><span>Formatos permitidos: .xlsx, .xls</span><div class="upload-box__actions"><a class="btn btn--secondary" href="assets/templates/Plantilla_Carga_Masiva_SIGMAT_S10.xlsx" download><i class="bi bi-download"></i> Descargar plantilla S10</a><button class="btn btn--primary" type="button">Cargar archivo S10</button></div></div>
+        <div class="upload-helper"><div><i class="bi bi-table"></i><span>Se validará que el archivo corresponda al Formato S10.</span></div><div><i class="bi bi-calculator"></i><span>SIGMAT recalculará resultados, subtotales, saldo final y diferencia de cuadre.</span></div><div><i class="bi bi-bell"></i><span>Las inconsistencias se mostrarán como alertas antes de la conformidad.</span></div></div>
+        <div class="upload-result"><div class="upload-result__item is-ok"><strong>88</strong><span>celdas válidas</span></div><div class="upload-result__item is-warning"><strong>3</strong><span>alertas de consistencia</span></div><div class="upload-result__item is-error"><strong>1</strong><span>cuadre observado</span></div></div>
+      </div>
+      <footer class="modal__footer"><button class="btn btn--secondary" type="button" data-close-modal>Cancelar</button><button class="btn btn--primary" type="button" data-close-modal>Registrar información de la Carga Masiva</button></footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modalIndicacionesRegistro" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalIndicacionesTitle">
+      <header class="modal__header"><div><h3 id="modalIndicacionesTitle">Guía de registro del Formato S10</h3><p>Dos formas de registro, una misma validación financiera. Fin del drama contable, o casi.</p></div><button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal"><i class="bi bi-x-lg"></i></button></header>
+      <div class="modal__body">
+        <div class="registration-guide">
+          <article class="registration-guide__card registration-guide__card--massive"><div class="registration-guide__heading"><i class="bi bi-file-earmark-excel"></i><div><strong>Opción A: Carga Masiva</strong><p>Recomendada cuando la universidad ya tiene el Excel financiero preparado.</p></div></div><ol class="process-steps"><li>Descargar plantilla S10</li><li>Completar años históricos y proyectados</li><li>Cargar archivo</li><li>Validar estructura</li><li>Validar cuadre financiero</li><li>Registrar información</li><li>Declarar conformidad</li></ol></article>
+          <article class="registration-guide__card registration-guide__card--manual"><div class="registration-guide__heading"><i class="bi bi-pencil-square"></i><div><strong>Opción B: Registro manual</strong><p>Útil para correcciones puntuales o revisión guiada en pantalla.</p></div></div><ol class="process-steps"><li>Seleccionar año</li><li>Registrar Estado de Resultados</li><li>Registrar Situación Financiera</li><li>Registrar Flujo de Efectivo</li><li>Revisar alertas</li><li>Guardar cambios</li><li>Declarar conformidad</li></ol></article>
+        </div>
+      </div>
+      <footer class="modal__footer"><button class="btn btn--primary" type="button" data-close-modal>Entendido</button></footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modalValidaciones" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content modal__content--wide" role="dialog" aria-modal="true" aria-labelledby="modalValidacionesTitle">
+      <header class="modal__header"><div><h3 id="modalValidacionesTitle">Reglas de validación del Formato S10</h3><p>Consulta los controles automáticos que SIGMAT aplicará para revisar consistencia financiera antes de permitir la conformidad institucional.</p></div><button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal"><i class="bi bi-x-lg"></i></button></header>
+      <div class="modal__body">
+        <div class="validation-formula-grid" aria-label="Fórmulas financieras aplicadas por SIGMAT">
+          <article class="formula-card formula-card--blue">
+            <span>Resultado operativo</span>
+            <strong>Ingresos operativos - gastos operativos</strong>
+            <small>Ventas netas + otros ingresos de gestión - gastos de personal - servicios - otros gastos - deterioro/provisiones.</small>
+          </article>
+          <article class="formula-card formula-card--purple">
+            <span>Resultado del ejercicio</span>
+            <strong>Resultado operativo ± no operativo ± financiero - impuestos</strong>
+            <small>Incluye ingresos/gastos no operativos, ingresos/gastos financieros, participación e impuesto cuando aplique.</small>
+          </article>
+          <article class="formula-card formula-card--orange">
+            <span>Cuadre financiero</span>
+            <strong>Activo total = Pasivo total + Patrimonio</strong>
+            <small>Si existe diferencia, el formato permanece observado y no permite conformidad.</small>
+          </article>
+          <article class="formula-card formula-card--green">
+            <span>Saldo final</span>
+            <strong>Saldo inicial + flujos netos</strong>
+            <small>Saldo inicial + flujo operativo + flujo de inversión + flujo de financiamiento.</small>
+          </article>
+        </div>
+
+        <div class="normative-table-wrapper">
+          <table class="normative-table"><thead><tr><th>Regla</th><th>Qué revisa</th><th>Tipo</th><th>Mensaje esperado</th></tr></thead><tbody>
+            <tr><td>Secuencia de años</td><td>Verifica Año -2, Año -1, Año fiscal cerrado y proyecciones Año +1 a Año +5. Para universidades públicas, Año +4 y Año +5 se muestran como opcionales.</td><td><span class="pill pill--accept">Automática</span></td><td>Evita cargar periodos fuera del IAC.</td></tr>
+            <tr><td>Resultado operativo</td><td>Calcula ingresos operativos menos gastos operativos, provisiones y deterioros.</td><td><span class="pill pill--accept">Cálculo</span></td><td>El resultado no debe ser digitado manualmente.</td></tr>
+            <tr><td>Resultado del ejercicio</td><td>Integra resultado operativo, partidas no operativas, financieras y obligaciones tributarias si corresponden.</td><td><span class="pill pill--accept">Cálculo</span></td><td>Muestra utilidad o pérdida neta del periodo.</td></tr>
+            <tr><td>Cuadre financiero</td><td>Compara activo total contra pasivo total más patrimonio.</td><td><span class="pill pill--review">Crítica</span></td><td>Si existe diferencia, el formato queda observado.</td></tr>
+            <tr><td>Campos societarios</td><td>Habilita participación, impuesto a la renta, dividendos, capital, capital adicional y reserva legal solo para universidades societarias.</td><td><span class="pill pill--review">Condicional</span></td><td>Evita pedir datos que no aplican.</td></tr>
+            <tr><td>Saldo final</td><td>Valida que saldo final sea saldo inicial + flujo operativo + flujo inversión + flujo financiamiento.</td><td><span class="pill pill--accept">Cálculo</span></td><td>Controla consistencia del flujo de efectivo.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="inline-alert inline-alert--info"><i class="bi bi-info-circle"></i><span>Estas reglas son informativas para el usuario; la validación real se ejecuta automáticamente cuando se registra, carga o modifica información del S10.</span></div>
+      </div>
+      <footer class="modal__footer"><button class="btn btn--primary" type="button" data-close-modal>Entendido</button></footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modalGlosario" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content modal__content--wide modal__content--glossary" role="dialog" aria-modal="true" aria-labelledby="modalGlosarioTitle">
+      <header class="modal__header"><div><h3 id="modalGlosarioTitle">Glosario inteligente del Formato S10</h3><p>Conceptos financieros organizados por bloque. Busque, filtre y revise sin perderse en la sábana contable.</p></div><button class="modal__close" type="button" data-close-modal aria-label="Cerrar modal"><i class="bi bi-x-lg"></i></button></header>
+      <div class="modal__body">
+        <div class="glossary-toolbar">
+          <input class="glossary-search" type="search" placeholder="Buscar concepto: activo, flujo, patrimonio, saldo, impuesto..." aria-label="Buscar en glosario" />
+          <div class="glossary-filter-group" aria-label="Filtrar glosario por bloque financiero">
+            <button class="glossary-filter is-active" type="button" data-glossary-filter="all">Todo</button>
+            <button class="glossary-filter" type="button" data-glossary-filter="resultados">Resultados</button>
+            <button class="glossary-filter" type="button" data-glossary-filter="situacion">Situación financiera</button>
+            <button class="glossary-filter" type="button" data-glossary-filter="flujo">Flujo de efectivo</button>
+            <button class="glossary-filter" type="button" data-glossary-filter="validaciones">Reglas de validación</button>
+          </div>
+        </div>
+        <div class="glossary-tip"><i class="bi bi-lightbulb"></i><span>Tip: los conceptos repetidos se consolidaron y los campos condicionales se explican según el tipo de universidad.</span></div>
+        <div class="glossary-sections">
+          <section class="glossary-section" data-category="resultados">
+            <div class="glossary-section__title"><div><strong>Estado de Resultados</strong><span>Ingresos, gastos y utilidad/pérdida del ejercicio.</span></div><small>14 conceptos</small></div>
+            <div class="glossary-grid">
+            <article class="glossary-card" data-category="resultados" data-keywords="ventas netas estado de resultados corresponde al monto total de ingresos generados por la actividad principal de la universidad (pensiones, matrículas, derechos académicos, servicios de centros de producción) devengados en el ejercicio, neto de descuentos o beneficios económicos concedidos al estudiante.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Ventas netas</strong>
+              <p>Corresponde al monto total de ingresos generados por la actividad principal de la universidad (pensiones, matrículas, derechos académicos, servicios de centros de producción) devengados en el ejercicio, neto de descuentos o beneficios económicos concedidos al estudiante.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="otros ingresos de gestión estado de resultados agrupa las subcuentas que acumulan los ingresos distintos a los generados por la actividad educativa. incluye recuperación de cuentas por cobrar provisionadas previamente, donaciones recurrentes destinadas para becas, ingresos por financiamiento de proyectos de investigación, entre otros.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Otros ingresos de gestión</strong>
+              <p>Agrupa las subcuentas que acumulan los ingresos distintos a los generados por la actividad educativa. Incluye recuperación de cuentas por cobrar provisionadas previamente, donaciones recurrentes destinadas para becas, ingresos por financiamiento de proyectos de investigación, entre otros.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="gastos de personal, directores y gerentes estado de resultados incluye remuneraciones del personal docentes y administrativo, capacitación, atención al personal, contribuciones y beneficios sociales de los trabajadores establecidas por ley.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Gastos de personal, directores y gerentes</strong>
+              <p>Incluye remuneraciones del personal docentes y administrativo, capacitación, atención al personal, contribuciones y beneficios sociales de los trabajadores establecidas por ley.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="gastos de servicios prestados por terceros estado de resultados incluye transporte gastos de viaje, asesoría y consultoría, mantenimiento y reparaciones, alquileres, servicios básicos, publicidad, otros servicios prestados por terceros">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Gastos de servicios prestados por terceros</strong>
+              <p>Incluye transporte gastos de viaje, asesoría y consultoría, mantenimiento y reparaciones, alquileres, servicios básicos, publicidad, otros servicios prestados por terceros</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="otros gastos de gestión estado de resultados incluye seguros, suscripciones, suministros, entre otros gastos.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Otros gastos de gestión</strong>
+              <p>Incluye seguros, suscripciones, suministros, entre otros gastos.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="valuación y deterioro de activos y provisiones estado de resultados incluye depreciación, amortización de intangibles, depreciación activos por derecho de uso y provisiones.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Valuación y deterioro de activos y provisiones</strong>
+              <p>Incluye depreciación, amortización de intangibles, depreciación activos por derecho de uso y provisiones.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="resultado operativo estado de resultados es la utilidad o pérdida obtenida antes de considerar gastos financieros, ingresos diversos e impuestos. se calcula restando los costos y gastos de los ingresos operacionales.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Resultado Operativo</strong>
+              <p>Es la utilidad o pérdida obtenida antes de considerar gastos financieros, ingresos diversos e impuestos. Se calcula restando los Costos y Gastos de los Ingresos Operacionales.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="otros ingresos no operativos estado de resultados incluye enajenación de activos inmovilizados, entre otros.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Otros ingresos no operativos</strong>
+              <p>Incluye enajenación de activos inmovilizados, entre otros.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="otros gastos no operativos estado de resultados incluye el costo neto de enajenación de activos inmovilizados, entre otros.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Otros gastos no operativos</strong>
+              <p>Incluye el costo neto de enajenación de activos inmovilizados, entre otros.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="ingresos financieros estado de resultados agrupa las subcuentas que acumulan las rentas o rendimientos provenientes de colocación de capitales; de la diferencia en cambio a favor de la universidad; así como de la ganancia por medición de activos y pasivos al valor razonable.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Ingresos financieros</strong>
+              <p>Agrupa las subcuentas que acumulan las rentas o rendimientos provenientes de colocación de capitales; de la diferencia en cambio a favor de la universidad; así como de la ganancia por medición de activos y pasivos al valor razonable.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="gastos financieros estado de resultados agrupa las subcuentas que acumulan los intereses y gastos ocasionados por la obtención de recursos financieros temporales y financiamiento de operaciones comerciales o por efectos de la diferencia en cambio, así como la pérdida por medición de activos y pasivos financieros al valor razonable.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Gastos financieros</strong>
+              <p>Agrupa las subcuentas que acumulan los intereses y gastos ocasionados por la obtención de recursos financieros temporales y financiamiento de operaciones comerciales o por efectos de la diferencia en cambio, así como la pérdida por medición de activos y pasivos financieros al valor razonable.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="participación a trabajadores (para universidades societarias) estado de resultados incluye la participación de utilidades de los trabajadores, cuando se calcula a partir de una renta tributaria (imponible), en sus componentes, corriente y diferido.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Participación a trabajadores (Para universidades societarias)</strong>
+              <p>Incluye la participación de utilidades de los trabajadores, cuando se calcula a partir de una renta tributaria (imponible), en sus componentes, corriente y diferido.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="impuesto a la renta (para universidades societarias) estado de resultados en esta cuenta se reconoce el impuesto calculado sobre la renta imponible del ejercicio (impuesto corriente), así como el importe del impuesto a la renta diferido.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Impuesto a la Renta (Para universidades societarias)</strong>
+              <p>En esta cuenta se reconoce el impuesto calculado sobre la renta imponible del ejercicio (impuesto corriente), así como el importe del impuesto a la renta diferido.</p>
+            </article>
+            <article class="glossary-card" data-category="resultados" data-keywords="resultado del ejercicio estado de resultados muestra el resultado neto total que corresponde a un período determinado.">
+              <span class="glossary-card__tag">Estado de Resultados</span>
+              <strong>Resultado del ejercicio</strong>
+              <p>Muestra el resultado neto total que corresponde a un período determinado.</p>
+            </article>
+            </div>
+          </section>
+          <section class="glossary-section" data-category="situacion">
+            <div class="glossary-section__title"><div><strong>Estado de Situación Financiera</strong><span>Activo, pasivo, patrimonio y estructura financiera.</span></div><small>36 conceptos</small></div>
+            <div class="glossary-grid">
+            <article class="glossary-card" data-category="situacion" data-keywords="activo corriente situación financiera se clasifica al activo que se espera realizar dentro de los doce meses siguientes después del periodo sobre el que se informa (nic 1).">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Activo Corriente</strong>
+              <p>Se clasifica al activo que se espera realizar dentro de los doce meses siguientes después del periodo sobre el que se informa (NIC 1).</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="efectivo y equivalentes de efectivo situación financiera incluye efectivo en caja, fondos fijos, cuentas corrientes en instituciones financieras, instrumentos financieros equivalentes de efectivo, depósitos en ahorros y a plazo determinado, fondos en efectivo sujetos a restricción.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Efectivo y equivalentes de efectivo</strong>
+              <p>Incluye efectivo en caja, fondos fijos, cuentas corrientes en instituciones financieras, instrumentos financieros equivalentes de efectivo, depósitos en ahorros y a plazo determinado, fondos en efectivo sujetos a restricción.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="inversiones financieras situación financiera incluye inversiones en instrumentos financieros cuya tenencia responde a la intención de obtener ganancias en el corto plazo (mantenidas para negociación), y las que han sido designadas específicamente como disponibles para la venta.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Inversiones financieras</strong>
+              <p>Incluye inversiones en instrumentos financieros cuya tenencia responde a la intención de obtener ganancias en el corto plazo (mantenidas para negociación), y las que han sido designadas específicamente como disponibles para la venta.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="cuentas por cobrar comerciales- terceros situación financiera agrupa las subcuentas que representan los derechos de cobro a terceros que se derivan de las ventas de bienes y/o servicios que realiza la empresa en razón de su objeto de negocio. incluye facturas, boletas y otros comprobantes por cobrar otorgados por venta de bienes o prestación de servicios y letras por cobrar.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Cuentas por cobrar comerciales- terceros</strong>
+              <p>Agrupa las subcuentas que representan los derechos de cobro a terceros que se derivan de las ventas de bienes y/o servicios que realiza la empresa en razón de su objeto de negocio. Incluye facturas, boletas y otros comprobantes por cobrar otorgados por venta de bienes o prestación de servicios y letras por cobrar.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="estimación de cuentas de cobranza dudosa situación financiera incorpora la estimación de cobro dudoso para cubrir el deterioro de las cuentas por cobrar a clientes.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Estimación de cuentas de cobranza dudosa</strong>
+              <p>Incorpora la estimación de cobro dudoso para cubrir el deterioro de las cuentas por cobrar a clientes.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="cuentas por cobrar diversas situación financiera agrupa las subcuentas que representan derechos de cobro a entidades relacionadas o terceros por transacciones distintas a la prestación del servicio educativo. incluye préstamos otorgados a entidades relacionadas o terceros, depósitos otorgados en garantía, derechos de cobro por venta de activos inmovilizados, entre otras cuentas por cobrar diversas.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Cuentas por cobrar diversas</strong>
+              <p>Agrupa las subcuentas que representan derechos de cobro a entidades relacionadas o terceros por transacciones distintas a la prestación del servicio educativo. Incluye préstamos otorgados a entidades relacionadas o terceros, depósitos otorgados en garantía, derechos de cobro por venta de activos inmovilizados, entre otras cuentas por cobrar diversas.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="cuentas por cobrar al personal, a los accionistas (socios), directores y gerentes situación financiera agrupa las subcuentas que representan las sumas adeudadas por el personal, accionistas (o socios), directores y gerentes, por préstamos, adelantos, entregas a rendir, entre otros.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Cuentas por cobrar al personal, a los accionistas (socios), directores y gerentes</strong>
+              <p>Agrupa las subcuentas que representan las sumas adeudadas por el personal, accionistas (o socios), directores y gerentes, por préstamos, adelantos, entregas a rendir, entre otros.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="activos no corrientes mantenidos para la venta situación financiera agrupa los activos inmovilizados cuya recuperación se espera realizar, fundamentalmente, a través de su venta en lugar de su uso continuo. las características que deben cumplir los activos son: que se encuentren disponibles en las condiciones actuales para su venta inmediata, sujeto a los términos usuales y habituales para la venta de estos activos, y su venta debe ser altamente probable.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Activos no corrientes mantenidos para la venta</strong>
+              <p>Agrupa los activos inmovilizados cuya recuperación se espera realizar, fundamentalmente, a través de su venta en lugar de su uso continuo. Las características que deben cumplir los activos son: que se encuentren disponibles en las condiciones actuales para su venta inmediata, sujeto a los términos usuales y habituales para la venta de estos activos, y su venta debe ser altamente probable.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="otras cuentas del activo corriente situación financiera agrupa las subcuentas que representan los servicios contratados por anticipado, material educativo, textos y suministros, entre otras cuentas por cobrar no incluidas en las subcuentas anteriores.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Otras cuentas del activo corriente</strong>
+              <p>Agrupa las subcuentas que representan los servicios contratados por anticipado, material educativo, textos y suministros, entre otras cuentas por cobrar no incluidas en las subcuentas anteriores.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="activo no corriente situación financiera incluye activos tangibles, intangibles y financieros que por su naturaleza son a largo plazo (nic 1).">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Activo no corriente</strong>
+              <p>Incluye activos tangibles, intangibles y financieros que por su naturaleza son a largo plazo (NIC 1).</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="inmuebles, maquinaria y equipo situación financiera agrupa los activos tangibles que: a) posee una empresa para su uso en la producción o suministro de bienes y servicios, para arrendarlos a terceros o para propósitos administrativos; y b) se espera usar durante más de un período. incluye las subcuentas de terrenos, edificaciones, unidades de transporte, muebles y enseres, equipos diversos, construcciones y obras en curso.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Inmuebles, maquinaria y equipo</strong>
+              <p>Agrupa los activos tangibles que: a) posee una empresa para su uso en la producción o suministro de bienes y servicios, para arrendarlos a terceros o para propósitos administrativos; y b) se espera usar durante más de un período. Incluye las subcuentas de terrenos, edificaciones, unidades de transporte, muebles y enseres, equipos diversos, construcciones y obras en curso.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="intangibles situación financiera incluye software, licencias, patentes, entre otros.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Intangibles</strong>
+              <p>Incluye software, licencias, patentes, entre otros.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="depreciación y amortización situación financiera acumula la distribución sistemática del importe depreciable de un activo a lo largo de su vida útil, así como la amortización de los intangibles.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Depreciación y amortización</strong>
+              <p>Acumula la distribución sistemática del importe depreciable de un activo a lo largo de su vida útil, así como la amortización de los intangibles.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="activos por derecho de uso situación financiera representa un derecho a que un arrendatario use un activo subyacente (activo que es el sujeto de un arrendamiento: inmueble, equipo, u otro) durante el plazo del arrendamiento (niif 16).">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Activos por derecho de uso</strong>
+              <p>Representa un derecho a que un arrendatario use un activo subyacente (activo que es el sujeto de un arrendamiento: inmueble, equipo, u otro) durante el plazo del arrendamiento (NIIF 16).</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="otros activos situación financiera agrupa las subcuentas de activos diferidos, activos biológicos y otros activos no destinados para la venta ni para el desarrollo del servicio educativo.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Otros Activos</strong>
+              <p>Agrupa las subcuentas de Activos diferidos, Activos biológicos y otros activos no destinados para la venta ni para el desarrollo del servicio educativo.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="activo total situación financiera valor total de todos los recursos que posee la universidad (corriente + no corriente).">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Activo Total</strong>
+              <p>Valor total de todos los recursos que posee la universidad (Corriente + No Corriente).</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="pasivo corriente situación financiera obligaciones, deudas y compromisos que la universidad debe honrar en un plazo menor o igual a un año.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Pasivo Corriente</strong>
+              <p>Obligaciones, deudas y compromisos que la universidad debe honrar en un plazo menor o igual a un año.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="tributos y aportes al sistema de pensiones y salud por pagar situación financiera agrupa las subcuentas que representan obligaciones por impuestos, contribuciones y otros tributos, a cargo de la empresa, por cuenta propia o como agente retenedor, así como los aportes a los sistemas de pensiones.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Tributos y aportes al sistema de pensiones y salud por pagar</strong>
+              <p>Agrupa las subcuentas que representan obligaciones por impuestos, contribuciones y otros tributos, a cargo de la empresa, por cuenta propia o como agente retenedor, así como los aportes a los sistemas de pensiones.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="remuneraciones y participaciones por pagar situación financiera agrupa las subcuentas que representan las obligaciones con los trabajadores por concepto de remuneraciones, participaciones por pagar, y beneficios sociales.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Remuneraciones y participaciones por pagar</strong>
+              <p>Agrupa las subcuentas que representan las obligaciones con los trabajadores por concepto de remuneraciones, participaciones por pagar, y beneficios sociales.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="cuentas por pagar comerciales - terceros situación financiera agrupa las subcuentas que representan obligaciones que contrae la universidad derivada de la compra de bienes y servicios en operaciones objeto del negocio.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Cuentas por pagar comerciales - terceros</strong>
+              <p>Agrupa las subcuentas que representan obligaciones que contrae la universidad derivada de la compra de bienes y servicios en operaciones objeto del negocio.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="cuentas por pagar a relacionadas situación financiera agrupa las subcuentas que representan obligaciones que se contrae con entidades relacionadas. incluye préstamos obtenidos, sujetos o no a costos financieros, costos de financiación, entre otras cuentas por pagar diversas.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Cuentas por pagar a relacionadas</strong>
+              <p>Agrupa las subcuentas que representan obligaciones que se contrae con entidades relacionadas. Incluye préstamos obtenidos, sujetos o no a costos financieros, costos de financiación, entre otras cuentas por pagar diversas.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="cuentas por pagar a accionistas, directores y gerentes situación financiera incluye obligaciones con los accionistas por concepto de préstamos y dividendos, entre otros; obligaciones con los directores por dietas u otros conceptos; y obligaciones con los gerentes por conceptos diferentes a las remuneraciones.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Cuentas por pagar a accionistas, directores y gerentes</strong>
+              <p>incluye obligaciones con los accionistas por concepto de préstamos y dividendos, entre otros; Obligaciones con los directores por dietas u otros conceptos; y Obligaciones con los gerentes por conceptos diferentes a las remuneraciones.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="obligaciones financieras situación financiera agrupa las subcuentas que representan obligaciones por operaciones de financiación que contrae la empresa con instituciones financieras y otras entidades no vinculadas, y por emisión de instrumentos financieros de deuda. también se incluyen las acumulaciones y costos financieros asociados a dicha financiación y otras obligaciones relacionadas con derivados financieros.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Obligaciones financieras</strong>
+              <p>Agrupa las subcuentas que representan obligaciones por operaciones de financiación que contrae la empresa con instituciones financieras y otras entidades no vinculadas, y por emisión de instrumentos financieros de deuda. También se incluyen las acumulaciones y costos financieros asociados a dicha financiación y otras obligaciones relacionadas con derivados financieros.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="pasivos por arrendamiento situación financiera valor presente de los pagos futuros que el arrendatario se compromete a realizar (niif 16).">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Pasivos por arrendamiento</strong>
+              <p>Valor presente de los pagos futuros que el arrendatario se compromete a realizar (NIIF 16).</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="provisiones situación financiera agrupa las subcuentas que expresan los valores estimados por obligaciones de monto y oportunidad inciertos. incluye provisión para litigios, entre otras.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Provisiones</strong>
+              <p>Agrupa las subcuentas que expresan los valores estimados por obligaciones de monto y oportunidad inciertos. Incluye provisión para litigios, entre otras.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="anticipos de clientes situación financiera montos anticipados a cuenta de ventas futuras de servicios educativos.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Anticipos de clientes</strong>
+              <p>Montos anticipados a cuenta de ventas futuras de servicios educativos.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="otros pasivos situación financiera incluye los pasivos diferidos, y otras cuentas por pagar diversas no considerada en las subcuentas anteriores.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Otros pasivos</strong>
+              <p>Incluye los pasivos diferidos, y otras cuentas por pagar diversas no considerada en las subcuentas anteriores.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="pasivo total situación financiera sumatoria de todas las obligaciones financieras y compromisos con terceros, tanto a corto como a largo plazo.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Pasivo Total</strong>
+              <p>Sumatoria de todas las obligaciones financieras y compromisos con terceros, tanto a corto como a largo plazo.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="patrimonio situación financiera para universidades societarias, está constituido por los aportes efectuados por accionistas o partícipes, los resultados generados por la universidad, y de las actualizaciones de valor.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Patrimonio</strong>
+              <p>Para universidades societarias, está constituido por los aportes efectuados por accionistas o partícipes, los resultados generados por la universidad, y de las actualizaciones de valor.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="patrimonio institucional situación financiera para las universidades asociativas, está constituido por los aportes de asociados, donaciones, resultados generados por la universidad y/o excedentes reinvertidos y de las actualizaciones de valor.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Patrimonio Institucional</strong>
+              <p>Para las universidades asociativas, está constituido por los aportes de asociados, donaciones, resultados generados por la universidad y/o excedentes reinvertidos y de las actualizaciones de valor.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="capital situación financiera agrupa las subcuentas que representan aportes de accionistas, socios o participacionistas, cuando tales aportes han sido formalizados desde el punto de vista legal.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Capital</strong>
+              <p>Agrupa las subcuentas que representan aportes de accionistas, socios o participacionistas, cuando tales aportes han sido formalizados desde el punto de vista legal.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="capital adicional situación financiera agrupa las subcuentas que representan las primas (descuentos) de emisión y los aportes y reducciones de capital que se encuentran en proceso de formalización.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Capital adicional</strong>
+              <p>Agrupa las subcuentas que representan las primas (descuentos) de emisión y los aportes y reducciones de capital que se encuentran en proceso de formalización.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="fondo institucional situación financiera conformado por los aportes de asociados, donaciones, entre otros. este fondo patrimonial se destina exclusivamente a cumplir sus fines educativos (ley universitaria).">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Fondo Institucional</strong>
+              <p>Conformado por los aportes de asociados, donaciones, entre otros. Este fondo patrimonial se destina exclusivamente a cumplir sus fines educativos (Ley Universitaria).</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="excedente de revaluación situación financiera corresponde a las variaciones en los inmuebles, maquinaria y equipo; intangibles; e inversiones inmobiliarias, que han sido objeto de revaluación.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Excedente de revaluación</strong>
+              <p>Corresponde a las variaciones en los inmuebles, maquinaria y equipo; intangibles; e inversiones inmobiliarias, que han sido objeto de revaluación.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="reserva legal situación financiera aplica para universidades societarias, de acuerdo a los dispuesto por la ley general de sociedades.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Reserva legal</strong>
+              <p>Aplica para universidades societarias, de acuerdo a los dispuesto por la Ley General de Sociedades.</p>
+            </article>
+            <article class="glossary-card" data-category="situacion" data-keywords="resultados acumulados situación financiera agrupa las subcuentas que representan las utilidades (no distribuidas en el caso de universidades societarias) y las pérdidas acumuladas sobre las que los accionistas, socios o participacionistas no han tomado decisiones.">
+              <span class="glossary-card__tag">Situación Financiera</span>
+              <strong>Resultados Acumulados</strong>
+              <p>Agrupa las subcuentas que representan las utilidades (no distribuidas en el caso de universidades societarias) y las pérdidas acumuladas sobre las que los accionistas, socios o participacionistas no han tomado decisiones.</p>
+            </article>
+            </div>
+          </section>
+          <section class="glossary-section" data-category="flujo">
+            <div class="glossary-section__title"><div><strong>Estado de Flujo de Efectivo</strong><span>Operación, inversión, financiamiento y saldos de efectivo.</span></div><small>17 conceptos</small></div>
+            <div class="glossary-grid">
+            <article class="glossary-card" data-category="flujo" data-keywords="cobranza de ingresos académicos flujo operativo corresponde a las entradas de efectivo provenientes de la actividad principal de la universidad, tales como el cobro de pensiones, matrículas, derechos de examen, grados y títulos, y otros servicios educativos directamente relacionados con los estudiantes.">
+              <span class="glossary-card__tag">Flujo Operativo</span>
+              <strong>Cobranza de ingresos académicos</strong>
+              <p>Corresponde a las entradas de efectivo provenientes de la actividad principal de la universidad, tales como el cobro de pensiones, matrículas, derechos de examen, grados y títulos, y otros servicios educativos directamente relacionados con los estudiantes.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="otros ingresos flujo operativo corresponde a los ingresos de efectivo derivados de actividades secundarias que no son la enseñanza directa, como pueden ser alquileres de espacios (auditorios, cafeterías), venta de materiales, servicios de consultoría o donaciones recibidas para la operación.">
+              <span class="glossary-card__tag">Flujo Operativo</span>
+              <strong>Otros ingresos</strong>
+              <p>Corresponde a los ingresos de efectivo derivados de actividades secundarias que no son la enseñanza directa, como pueden ser alquileres de espacios (auditorios, cafeterías), venta de materiales, servicios de consultoría o donaciones recibidas para la operación.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="pagos a proveedores flujo operativo corresponde a las salidas de efectivo destinadas a la adquisición de bienes y servicios necesarios para el funcionamiento diario, como servicios básicos (luz, agua, internet), materiales de oficina, mantenimiento de infraestructura y servicios de terceros.">
+              <span class="glossary-card__tag">Flujo Operativo</span>
+              <strong>Pagos a proveedores</strong>
+              <p>Corresponde a las salidas de efectivo destinadas a la adquisición de bienes y servicios necesarios para el funcionamiento diario, como servicios básicos (luz, agua, internet), materiales de oficina, mantenimiento de infraestructura y servicios de terceros.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="pagos a empleados flujo operativo corresponde a los egresos de efectivo para cubrir la planilla de la institución, incluyendo sueldos, salarios, gratificaciones, beneficios sociales y aportes previsionales del personal docente y administrativo.">
+              <span class="glossary-card__tag">Flujo Operativo</span>
+              <strong>Pagos a empleados</strong>
+              <p>Corresponde a los egresos de efectivo para cubrir la planilla de la institución, incluyendo sueldos, salarios, gratificaciones, beneficios sociales y aportes previsionales del personal docente y administrativo.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="otros pagos flujo operativo corresponde a cualquier otra salida de dinero por actividades de operación no clasificada anteriormente, tales como el pago de impuestos operativos, tasas municipales o seguros.">
+              <span class="glossary-card__tag">Flujo Operativo</span>
+              <strong>Otros pagos</strong>
+              <p>Corresponde a cualquier otra salida de dinero por actividades de operación no clasificada anteriormente, tales como el pago de impuestos operativos, tasas municipales o seguros.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="flujo operativo neto flujo operativo corresponde al resultado neto de sumar todos los ingresos operativos y restar todos los egresos operativos del periodo. refleja la capacidad de la universidad para generar efectivo a través de su actividad educativa regular.">
+              <span class="glossary-card__tag">Flujo Operativo</span>
+              <strong>Flujo operativo neto</strong>
+              <p>Corresponde al resultado neto de sumar todos los ingresos operativos y restar todos los egresos operativos del periodo. Refleja la capacidad de la universidad para generar efectivo a través de su actividad educativa regular.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="compra de activos flujo de inversiones corresponde a los egresos destinados a la adquisición de activos de largo plazo necesarios para el funcionamiento o expansión de la universidad, tales como infraestructura, terrenos, edificaciones, laboratorios, equipamiento, tecnología, mobiliario y otros bienes de capital.">
+              <span class="glossary-card__tag">Flujo de Inversiones</span>
+              <strong>Compra de activos</strong>
+              <p>Corresponde a los egresos destinados a la adquisición de activos de largo plazo necesarios para el funcionamiento o expansión de la universidad, tales como infraestructura, terrenos, edificaciones, laboratorios, equipamiento, tecnología, mobiliario y otros bienes de capital.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="venta de activos flujo de inversiones corresponde a los ingresos obtenidos por la enajenación de activos de largo plazo de la universidad, tales como bienes inmuebles, equipos u otros activos no corrientes que forman parte de su patrimonio.">
+              <span class="glossary-card__tag">Flujo de Inversiones</span>
+              <strong>Venta de activos</strong>
+              <p>Corresponde a los ingresos obtenidos por la enajenación de activos de largo plazo de la universidad, tales como bienes inmuebles, equipos u otros activos no corrientes que forman parte de su patrimonio.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="flujo de inversión neto flujo de inversiones corresponde a la diferencia entre los ingresos por venta de activos y los egresos por compra de activos en el periodo. refleja la inversión neta realizada por la universidad en activos de largo plazo.">
+              <span class="glossary-card__tag">Flujo de Inversiones</span>
+              <strong>Flujo de inversión neto</strong>
+              <p>Corresponde a la diferencia entre los ingresos por venta de activos y los egresos por compra de activos en el periodo. Refleja la inversión neta realizada por la universidad en activos de largo plazo.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="otros ingresos de inversión flujo de inversiones cobros derivados del reembolso de anticipos y préstamos a terceros distintos de las operaciones de este tipo hechas por entidades financieras);">
+              <span class="glossary-card__tag">Flujo de Inversiones</span>
+              <strong>Otros ingresos de inversión</strong>
+              <p>cobros derivados del reembolso de anticipos y préstamos a terceros distintos de las operaciones de este tipo hechas por entidades financieras);</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="otros egresos de inversión flujo de inversiones corresponde a las salidas de efectivo por conceptos distintos a la compra de activos fijos, tales como el otorgamiento de préstamos a terceros, la constitución de depósitos a plazo o inversiones en instrumentos financieros a largo plazo.">
+              <span class="glossary-card__tag">Flujo de Inversiones</span>
+              <strong>Otros egresos de inversión</strong>
+              <p>Corresponde a las salidas de efectivo por conceptos distintos a la compra de activos fijos, tales como el otorgamiento de préstamos a terceros, la constitución de depósitos a plazo o inversiones en instrumentos financieros a largo plazo.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="aportes flujo de financiamiento corresponde a los recursos financieros aportados por los accionistas, socios o fundadores de la universidad, destinados a financiar sus operaciones, inversiones o fortalecer su patrimonio.">
+              <span class="glossary-card__tag">Flujo de Financiamiento</span>
+              <strong>Aportes</strong>
+              <p>Corresponde a los recursos financieros aportados por los accionistas, socios o fundadores de la universidad, destinados a financiar sus operaciones, inversiones o fortalecer su patrimonio.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="préstamos flujo de financiamiento corresponde a los ingresos obtenidos por financiamiento externo o interno, tales como préstamos bancarios, créditos financieros o préstamos de accionistas o empresas relacionadas.">
+              <span class="glossary-card__tag">Flujo de Financiamiento</span>
+              <strong>Préstamos</strong>
+              <p>Corresponde a los ingresos obtenidos por financiamiento externo o interno, tales como préstamos bancarios, créditos financieros o préstamos de accionistas o empresas relacionadas.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="pago de deuda flujo de financiamiento corresponde a los egresos destinados a la amortización del capital de los préstamos u obligaciones financieras asumidas por la universidad.">
+              <span class="glossary-card__tag">Flujo de Financiamiento</span>
+              <strong>Pago de deuda</strong>
+              <p>Corresponde a los egresos destinados a la amortización del capital de los préstamos u obligaciones financieras asumidas por la universidad.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="intereses flujo de financiamiento corresponde a los egresos asociados al costo financiero de los préstamos u obligaciones, incluyendo intereses generados por financiamiento bancario o de terceros.">
+              <span class="glossary-card__tag">Flujo de Financiamiento</span>
+              <strong>Intereses</strong>
+              <p>Corresponde a los egresos asociados al costo financiero de los préstamos u obligaciones, incluyendo intereses generados por financiamiento bancario o de terceros.</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="dividendos pagados flujo de financiamiento corresponde a la distribución de las utilidades netas entre los socios o accionistas de la universidad (aplicable solo si la institución está organizada como una societaria).">
+              <span class="glossary-card__tag">Flujo de Financiamiento</span>
+              <strong>Dividendos pagados</strong>
+              <p>Corresponde a la distribución de las utilidades netas entre los socios o accionistas de la universidad (aplicable solo si la institución está organizada como una societaria).</p>
+            </article>
+            <article class="glossary-card" data-category="flujo" data-keywords="flujo de financiamiento neto flujo de financiamiento corresponde a la diferencia entre los ingresos por financiamiento (aportes y préstamos) y los egresos asociados (pago de deuda e intereses). refleja la variación neta de recursos provenientes de actividades de financiamiento.">
+              <span class="glossary-card__tag">Flujo de Financiamiento</span>
+              <strong>Flujo de financiamiento neto</strong>
+              <p>Corresponde a la diferencia entre los ingresos por financiamiento (aportes y préstamos) y los egresos asociados (pago de deuda e intereses). Refleja la variación neta de recursos provenientes de actividades de financiamiento.</p>
+            </article>
+            </div>
+          </section>
+          <section class="glossary-section" data-category="validaciones">
+            <div class="glossary-section__title"><div><strong>Reglas de validación financiera</strong><span>Controles que usa SIGMAT para revisar la consistencia del S10.</span></div><small>5 reglas</small></div>
+            <div class="glossary-grid">
+              <article class="glossary-card glossary-card--formula" data-category="validaciones"><span class="glossary-card__tag">Fórmula</span><strong>Resultado operativo</strong><p>Se calcula como ventas netas más otros ingresos de gestión menos gastos operativos, servicios, otros gastos, deterioro y provisiones.</p></article>
+              <article class="glossary-card glossary-card--formula" data-category="validaciones"><span class="glossary-card__tag">Fórmula</span><strong>Resultado del ejercicio</strong><p>Integra el resultado operativo, partidas no operativas, ingresos y gastos financieros, participación de trabajadores e impuesto a la renta cuando corresponda.</p></article>
+              <article class="glossary-card glossary-card--formula" data-category="validaciones"><span class="glossary-card__tag">Control crítico</span><strong>Cuadre financiero</strong><p>El activo total debe ser igual al pasivo total más patrimonio. Si no cuadra, el formato permanece observado.</p></article>
+              <article class="glossary-card glossary-card--formula" data-category="validaciones"><span class="glossary-card__tag">Fórmula</span><strong>Saldo final</strong><p>Se obtiene sumando saldo inicial, flujo operativo neto, flujo de inversiones y flujo de financiamiento.</p></article>
+              <article class="glossary-card glossary-card--formula" data-category="validaciones"><span class="glossary-card__tag">Regla pública</span><strong>Años +4 y +5 opcionales</strong><p>Para universidades públicas, la proyección obligatoria llega hasta Año +3; Año +4 y Año +5 se muestran como opcionales.</p></article>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="modal__footer"><button class="btn btn--primary" type="button" data-close-modal>Cerrar</button></footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
